@@ -1,12 +1,12 @@
-import React from 'react';
-import uoftLogo from '../../assets/uoft.png';
-import ubcLogo from '../../assets/ubc.png';
-import totaleto from '../../assets/totaleto.png';
+import React from "react";
+import uoftLogo from "../../assets/uoft.png";
+import ubcLogo from "../../assets/ubc.png";
+import totaleto from "../../assets/totaleto.png";
 
 const Partners = () => (
-  <section className="relative py-40 bg-black">
+  <section className="relative py-40">
     {/* Background Color */}
-    <div className="absolute inset-0 w-full h-full bg-black z-0"></div>
+    <div className="absolute inset-0 w-full h-full bg-gray-800 z-0"></div>
 
     {/* Partner Section Content */}
     <div className="relative z-10 text-center mb-8">
