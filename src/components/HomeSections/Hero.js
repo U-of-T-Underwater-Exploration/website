@@ -6,7 +6,7 @@ const Hero = () => (
     <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
       <video
         id="background-video"
-        className="w-full h-full object-cover pointer-events-none blur-md"
+        className="w-full h-full object-cover pointer-events-none "
         src="/HeroVideo.mp4"
         autoPlay
         loop

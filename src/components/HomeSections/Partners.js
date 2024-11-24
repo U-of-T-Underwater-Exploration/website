@@ -3,44 +3,106 @@ import uoftLogo from "../../assets/uoft.png";
 import ubcLogo from "../../assets/ubc.png";
 import totaleto from "../../assets/totaleto.png";
 
-const Partners = () => (
-  <section className="relative py-40">
-    {/* Background Color */}
-    <div className="absolute inset-0 w-full h-full bg-gray-800 z-0"></div>
+// Partner data for easy scalability
+const partnerData = [
+  { src: uoftLogo, alt: "University of Toronto" },
+  { src: totaleto, alt: "Total ETO" },
+  { src: ubcLogo, alt: "University of British Columbia" },
+];
 
-    {/* Partner Section Content */}
-    <div className="relative z-10 text-center mb-8">
-      <h2 className="text-3xl font-bold text-white">Our Partners</h2>
-      <p className="text-gray-200 mt-2">
-        We collaborate with industry leaders and organizations.
-      </p>
-    </div>
+const Partners = () => {
+  // Styles
+  const sectionStyle = {
+    position: "relative",
+    padding: "40px 0",
+    overflow: "hidden",
+    whiteSpace: "nowrap",
+    backgroundColor: "#1a202c", // Matches the bg-gray-900 from Tailwind CSS
+  };
 
-    {/* Partner Logos */}
-    <div className="relative z-10 flex justify-center space-x-6">
-      <div className="w-24 h-24">
-        <img
-          src={uoftLogo}
-          alt="University of Toronto"
-          className="w-full h-full object-contain rounded-full"
-        />
+  const titleStyle = {
+    textAlign: "center",
+    marginBottom: "16px",
+    color: "white",
+    fontSize: "24px",
+    fontWeight: "bold",
+  };
+
+  const logoContainerStyle = {
+    display: "flex",
+    justifyContent: "space-between", // Spreads logos evenly
+    alignItems: "center",
+    animation: "scroll 20s linear infinite",
+    width: "200%", // Ensures continuous scroll
+  };
+
+  const logoWrapperStyle = {
+    flex: "1", // Evenly distribute logos
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  };
+
+  const logoStyle = {
+    maxWidth: "100px",
+    maxHeight: "100px",
+    objectFit: "contain",
+    borderRadius: "50%",
+  };
+
+  return (
+    <section style={sectionStyle}>
+      {/* Background Layer */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          backgroundColor: "#1a202c", // Matches Mission's dark blue background
+          zIndex: 0,
+        }}
+      ></div>
+
+      {/* Partner Section Content */}
+      <div style={{ position: "relative", zIndex: 10 }}>
+        <h2 style={titleStyle}>Our Partners</h2>
       </div>
-      <div className="w-48 h-48">
-        <img
-          src={totaleto}
-          alt="Total ETO"
-          className="w-full h-full object-contain rounded-full"
-        />
+
+      {/* Partner Logos */}
+      <div style={logoContainerStyle}>
+        {partnerData.map((partner, index) => (
+          <div key={index} style={logoWrapperStyle}>
+            <img src={partner.src} alt={partner.alt} style={logoStyle} />
+          </div>
+        ))}
+
+        {/* Duplicate Logos for Continuous Scrolling */}
+        {partnerData.map((partner, index) => (
+          <div key={`duplicate-${index}`} style={logoWrapperStyle}>
+            <img src={partner.src} alt={partner.alt} style={logoStyle} />
+          </div>
+        ))}
       </div>
-      <div className="w-24 h-24">
-        <img
-          src={ubcLogo}
-          alt="University of British Columbia"
-          className="w-full h-full object-contain rounded-full"
-        />
-      </div>
-    </div>
-  </section>
-);
+
+      {/* Animation Styles */}
+      <style>{`
+        @keyframes scroll {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+
+        /* Pause the scrolling animation on hover */
+        section:hover div {
+          animation-play-state: paused;
+        }
+      `}</style>
+    </section>
+  );
+};
 
 export default Partners;

@@ -1,28 +1,27 @@
 import React from "react";
 
 const Mission = () => (
-  <section className="relative py-40">
-    {/* Background Color */}
-    <div className="absolute inset-0 w-full h-full bg-gray-900 z-0"></div>
-
-    {/* Content */}
-    <div className="flex flex-wrap items-center justify-between mx-auto max-w-screen-xl	">
-      <div className="images relative z-10">
-        <div className="h-60 w-80 border border-4 text-white flex align-center justify-center border-solid border-sky-500 rounded-md">
+  <section className="relative py-20 bg-gray-900">
+    {/* Content Wrapper */}
+    <div className="container mx-auto flex flex-wrap items-center justify-between px-4">
+      {/* Image Section */}
+      <div className="w-full md:w-1/2 flex justify-center items-center mb-8 md:mb-0">
+        <div className="h-60 w-80 border-4 border-sky-500 text-white flex items-center justify-center rounded-md">
           STOCK IMAGE
         </div>
       </div>
-      <div className="relative z-10 max-w-xl text-right">
-        <h2 className="text-3xl font-bold text-shadow-lg text-white">
+
+      {/* Text Section */}
+      <div className="w-full md:w-1/2 text-center md:text-right">
+        <h2 className="text-2xl md:text-3xl font-bold text-white">
           Our Mission
         </h2>
-        <p className="text-gray-200 mt-4 text-shadow-sm">
+        <p className="mt-4 text-gray-200">
           Lorem Ipsum is simply dummy text of the printing and typesetting
           industry. Lorem Ipsum has been the industry's standard dummy text ever
           since the 1500s, when an unknown printer took a galley of type and
           scrambled it to make a type specimen book.
         </p>
-        {/* Add more content as needed */}
       </div>
     </div>
   </section>

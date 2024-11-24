@@ -1,7 +1,12 @@
-import React from 'react';
+import React from "react";
 
 const Footer = () => (
-  <footer className="relative z-10 bg-black bg-opacity-50 text-white py-8">
+  <footer
+    className="relative z-10 text-white py-8"
+    style={{
+      backgroundColor: "#1a202c", // Dark blue background
+    }}
+  >
     <div className="max-w-6xl mx-auto px-4">
       <div className="flex flex-col md:flex-row justify-between items-center">
         {/* Navigation Links */}
@@ -66,7 +71,10 @@ const Footer = () => (
         <div className="text-center md:text-right">
           <h4 className="text-lg font-semibold mb-2">Contact</h4>
           <p>
-            <a href="mailto:execdirector@utux.ca" className="hover:text-gray-400 transition duration-300">
+            <a
+              href="mailto:execdirector@utux.ca"
+              className="hover:text-gray-400 transition duration-300"
+            >
               execdirector@utux.ca
             </a>
           </p>
