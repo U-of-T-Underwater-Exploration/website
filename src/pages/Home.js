@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import Hero from "../components/HomeSections/Hero";
 import Partners from "../components/HomeSections/Partners";
 import Mission from "../components/HomeSections/Mission";
-import WhatWeDo from "../components/HomeSections/WhatWeDo";
+import Divisions from "../components/HomeSections/Divisions";
 
 const Home = () => {
   const [showScrollUp, setShowScrollUp] = useState(false);
@@ -42,7 +42,7 @@ const Home = () => {
       <Hero />
       <Mission />
       <Partners />
-      <WhatWeDo />
+      <Divisions />
 
       {/* Footer */}
       <Footer />

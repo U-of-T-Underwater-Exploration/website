@@ -6,7 +6,10 @@ const Mission = () => (
     <div className="container mx-auto flex flex-wrap items-center justify-between px-4">
       {/* Image Section */}
       <div className="w-full md:w-1/2 flex justify-center items-center mb-8 md:mb-0">
-        <div className="h-60 w-80 border-4 border-sky-500 text-white flex items-center justify-center rounded-md">
+        <div
+          style={{ borderColor: "#1a202c" }}
+          className="h-60 w-80 border-4 border-sky-500 text-white font-bold flex items-center justify-center rounded-md"
+        >
           STOCK IMAGE
         </div>
       </div>

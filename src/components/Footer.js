@@ -1,83 +1,50 @@
 import React from "react";
 
+import { FaInstagram, FaLinkedin } from "react-icons/fa";
+import { MdOutlineAlternateEmail } from "react-icons/md";
+
 const Footer = () => (
   <footer
-    className="relative z-10 text-white py-8"
+    className="relative z-10 text-white py-5"
     style={{
       backgroundColor: "#1a202c", // Dark blue background
     }}
   >
-    <div className="max-w-6xl mx-auto px-4">
-      <div className="flex flex-col md:flex-row justify-between items-center">
-        {/* Navigation Links */}
-        <div className="text-center md:text-left mb-4 md:mb-0">
-          <h4 className="text-lg font-semibold mb-2">Navigate</h4>
-          <ul className="space-y-2">
-            <li>
-              <a href="/" className="hover:text-gray-400 transition duration-300">
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="/about" className="hover:text-gray-400 transition duration-300">
-                About Us
-              </a>
-            </li>
-            <li>
-              <a href="/contact" className="hover:text-gray-400 transition duration-300">
-                Contact
-              </a>
-            </li>
-            <li>
-              <a href="/events" className="hover:text-gray-400 transition duration-300">
-                Events
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        {/* Social Media Links */}
-        <div className="text-center mb-4 md:mb-0">
-          <h4 className="text-lg font-semibold mb-2">Connect with Us</h4>
-          <div className="flex space-x-4 justify-center">
-            <a
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-gray-400 transition duration-300"
-            >
-              <i className="fab fa-linkedin fa-lg"></i>
-            </a>
-            <a
-              href="https://discord.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-gray-400 transition duration-300"
-            >
-              <i className="fab fa-discord fa-lg"></i>
-            </a>
-            <a
-              href="https://www.instagram.com/utuxuoft/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-gray-400 transition duration-300"
-            >
-              <i className="fab fa-instagram fa-lg"></i>
-            </a>
-          </div>
+    <div className="max-w-6xl mx-auto px-2">
+      <div className="flex min-h-40 flex-col md:flex-row justify-between items-center">
+        <div className="">
+          <img className="w-40 h-full m-10" src="logo.png" alt="UTUX"></img>
         </div>
 
         {/* Contact Info */}
         <div className="text-center md:text-right">
-          <h4 className="text-lg font-semibold mb-2">Contact</h4>
-          <p>
+          <h1 className="text-xl font-semibold mb-4">Connect with us </h1>
+          <div className="socials flex items-center justify-end">
             <a
-              href="mailto:execdirector@utux.ca"
-              className="hover:text-gray-400 transition duration-300"
+              href="https://www.instagram.com/utuxuoft/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social h-10 w-10 mx-3 flex rounded-lg items-center justify-center cursor-pointer bg-[#222939] hover:bg-transparent ease-in duration-200"
             >
-              execdirector@utux.ca
+              <FaInstagram className="h-full w-6" />
             </a>
-          </p>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social h-10 w-10 mx-3 flex rounded-lg items-center justify-center cursor-pointer bg-[#222939] hover:bg-transparent ease-in duration-200"
+            >
+              <FaLinkedin className="h-full w-6" />
+            </a>
+            <a
+              href="mailto:contact@utux.ca"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social h-10 w-10 mx-3 mr-0 flex rounded-lg items-center justify-center cursor-pointer bg-[#222939] hover:bg-transparent ease-in duration-200"
+            >
+              <MdOutlineAlternateEmail className="h-full w-6" />
+            </a>
+          </div>
         </div>
       </div>
 

@@ -8,6 +8,9 @@ const partnerData = [
   { src: uoftLogo, alt: "University of Toronto" },
   { src: totaleto, alt: "Total ETO" },
   { src: ubcLogo, alt: "University of British Columbia" },
+  { src: uoftLogo, alt: "University of Toronto" },
+  { src: totaleto, alt: "Total ETO" },
+  { src: ubcLogo, alt: "University of British Columbia" },
 ];
 
 const Partners = () => {
@@ -34,6 +37,7 @@ const Partners = () => {
     alignItems: "center",
     animation: "scroll 20s linear infinite",
     width: "200%", // Ensures continuous scroll
+    marginBottom: "50",
   };
 
   const logoWrapperStyle = {
@@ -48,6 +52,7 @@ const Partners = () => {
     maxHeight: "100px",
     objectFit: "contain",
     borderRadius: "50%",
+    filter: "grayscale(1)",
   };
 
   return (
@@ -65,7 +70,7 @@ const Partners = () => {
       ></div>
 
       {/* Partner Section Content */}
-      <div style={{ position: "relative", zIndex: 10 }}>
+      <div style={{ position: "relative", marginBottom: 60, zIndex: 10 }}>
         <h2 style={titleStyle}>Our Partners</h2>
       </div>
 

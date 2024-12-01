@@ -6,7 +6,7 @@ const Hero = () => (
     <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
       <video
         id="background-video"
-        className="w-full h-full object-cover pointer-events-none "
+        className="w-full h-full object-cover pointer-events-none blur-md"
         src="/HeroVideo.mp4"
         autoPlay
         loop
@@ -18,7 +18,7 @@ const Hero = () => (
     </div>
 
     {/* Semi-Transparent Overlay */}
-    <div className="absolute inset-0 w-full h-full bg-black opacity-50 z-1"></div>
+    <div className="absolute inset-0 w-full h-full bg-black opacity-30 z-1"></div>
 
     {/* Content */}
     <div className="relative z-10 text-center px-4">
@@ -34,7 +34,7 @@ const Hero = () => (
       </p>
     </div>
 
-    <div className="absolute bottom-0 w-full h-40 z-10 bg-gradient-to-t from-gray-900"></div>
+    <div className="absolute bottom-0 w-full h-80 z-10 bg-gradient-to-t from-gray-900"></div>
   </section>
 );
 
