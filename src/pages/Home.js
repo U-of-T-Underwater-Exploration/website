@@ -4,24 +4,43 @@ import Footer from "../components/Footer";
 import Hero from "../components/HomeSections/Hero";
 import Partners from "../components/HomeSections/Partners";
 import Mission from "../components/HomeSections/Mission";
+<<<<<<< HEAD
 import Divisions from "../components/HomeSections/Divisions";
+=======
+import WhatWeDo from "../components/HomeSections/WhatWeDo";
+import DepthGauge from "../components/HomeSections/DepthGauge";
+>>>>>>> a73d42cd70cbf31cd55a3fba85493fb99f5f98d6
 
 const Home = () => {
   const [showScrollUp, setShowScrollUp] = useState(false);
+  const [depth, setDepth] = useState(0); // Represents the submarine's depth
+  const [gaugeSize, setGaugeSize] = useState(120); // Default gauge size
 
-  // Show or hide the scroll up button
+  // Show or hide the scroll-up button and calculate depth
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 200) {
-        setShowScrollUp(true);
-      } else {
-        setShowScrollUp(false);
-      }
+      const scrollPosition = window.scrollY;
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const depthPercentage = scrollPosition / maxScroll; // Depth as a fraction
+      setDepth(Math.round(depthPercentage * 1000)); // Scale depth to 0-1000 meters
+      setShowScrollUp(scrollPosition > 200);
+    };
+
+    const handleResize = () => {
+      // Dynamically adjust the gauge size based on screen width
+      setGaugeSize(window.innerWidth < 768 ? 80 : 120);
     };
 
     window.addEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize);
+
+    // Set initial gauge size
+    handleResize();
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
@@ -31,6 +50,13 @@ const Home = () => {
       top: 0,
       behavior: "smooth",
     });
+  };
+
+  // Handle key press for accessibility (Enter or Space to activate)
+  const handleKeyPress = (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      scrollToTop();
+    }
   };
 
   return (
@@ -47,18 +73,19 @@ const Home = () => {
       {/* Footer */}
       <Footer />
 
-      {/* Scroll Up Button */}
+      {/* Submarine Depth Gauge Scroll Button */}
       {showScrollUp && (
-        <button
+        <div
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 p-3 rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-700 transition duration-300 z-50"
-          style={{
-            zIndex: 9999, // Ensures the button is above all other elements
-          }}
+          onKeyPress={handleKeyPress}
+          role="button"
+          tabIndex="0"
+          className="scroll-up-button fixed bottom-8 right-8 flex items-center justify-center rounded-full shadow-lg z-50 cursor-pointer"
           aria-label="Scroll to top"
         >
-          ↑
-        </button>
+          {/* Depth Gauge */}
+          <DepthGauge depth={depth} size={gaugeSize} />
+        </div>
       )}
     </div>
   );
