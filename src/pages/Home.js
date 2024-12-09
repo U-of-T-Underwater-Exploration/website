@@ -6,6 +6,7 @@ import Partners from "../components/HomeSections/Partners";
 import Mission from "../components/HomeSections/Mission";
 import Divisions from "../components/HomeSections/Divisions";
 import DepthGauge from "../components/HomeSections/DepthGauge";
+import Timeline from "../components/HomeSections/Timeline";
 
 const Home = () => {
   const [showScrollUp, setShowScrollUp] = useState(false);
@@ -64,6 +65,7 @@ const Home = () => {
       <Hero />
       <Mission />
       <Partners />
+      <Timeline />
       <Divisions />
 
       {/* Footer */}
