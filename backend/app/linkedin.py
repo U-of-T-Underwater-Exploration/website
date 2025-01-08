@@ -36,8 +36,7 @@ async def get_company():
 @router.get('/company_posts')
 async def get_company_posts():
     # Retrieve posts and reposts in order of most recent
-    # posts = api.get_company_updates('utux')
-    posts = linkedin.get_company_updates('ret2')
+    posts = api.get_company_updates('utux')
 
     posts_formatted = []
 
