@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from linkedin_api import Linkedin
 from pydantic import BaseModel
+from secrets import LINKEDIN_EMAIL, LINKEDIN_PASSWORD
 
 router = APIRouter()
 
@@ -17,14 +18,15 @@ class company_post(BaseModel):
     time_posted: str
 
 # Authenticate with any account
-linkedin = Linkedin("tylerlammey1@gmail.com", "random_pass_123")
+# TODO - make a bunch of accounts that can be cycled through so it doesn't get banned
+linkedin = Linkedin(LINKEDIN_EMAIL, LINKEDIN_PASSWORD)
 
 @router.get('/company')
 async def get_company():
     # Retrieve company info
     company_info = linkedin.get_company('utux')
 
-    # pfp_url is hardcoded and will need to be manually updated if changed
+    # pfp_url is hardcoded and will need to be manually updated if changed CONSIDER GETTING FROM NOTION
     return company(
         name=company_info['name'],
         tagline=company_info['tagline'],
@@ -36,7 +38,7 @@ async def get_company():
 @router.get('/company_posts')
 async def get_company_posts():
     # Retrieve posts and reposts in order of most recent
-    posts = linkedin.get_company_updates('utux')
+    posts = linkedin.get_company_updates('ret2')
 
     posts_formatted = []
 
