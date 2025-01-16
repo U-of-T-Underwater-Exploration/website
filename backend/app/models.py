@@ -1,0 +1,8 @@
+from pydantic import BaseModel
+
+class LinkedInPost(BaseModel):
+    permalink: str
+    name: str
+    content: str
+    post_date: str
+    engagement_count: int
