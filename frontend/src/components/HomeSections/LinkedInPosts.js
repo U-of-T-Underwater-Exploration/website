@@ -4,26 +4,32 @@ import axios from "axios";
 
 const LinkedInPosts = () => {
   const [posts, setPosts] = useState([]);
+  const [company, setCompany] = useState(null);
   const [loading, setLoading] = useState(true);
-  const maxLength = 300;
 
   useEffect(() => {
-    const fetchPosts = async () => {
+    const fetchPostsAndCompany = async () => {
       try {
-        const response = await axios.get("http://127.0.0.1:8000/linkedin/linkedin_posts");
-        setPosts(response.data);
+        // Fetch posts
+        const postsResponse = await axios.get("http://127.0.0.1:8000/linkedin/linkedin_posts");
+        setPosts(postsResponse.data);
+
+        // Fetch company
+        const companyResponse = await axios.get("http://127.0.0.1:8000/linkedin/linkedin_company");
+        setCompany(companyResponse.data);
       } catch (error) {
-        console.error("Error fetching posts:", error);
+        console.error("Error fetching data:", error);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchPosts();
+    fetchPostsAndCompany();
   }, []);
 
-  const truncateContent = (content) =>
-    content.length > maxLength ? content.substring(0, maxLength) + "..." : content;
+  const getCompanyPfp = (name) => {
+    return company && company.name === name ? company.pfp : null;
+  };
 
   if (loading) {
     return (
@@ -59,20 +65,28 @@ const LinkedInPosts = () => {
             >
               {/* LinkedIn Icon and Name */}
               <div className="flex items-center mb-4">
-                <div className="w-14 h-14 flex items-center justify-center bg-blue-500 rounded-full text-white">
-                  <FaLinkedin className="w-7 h-7" />
+                <div className="w-14 h-14 flex items-center justify-center bg-blue-500 rounded-full overflow-hidden">
+                  {getCompanyPfp(post.name) ? (
+                    <img
+                      src={getCompanyPfp(post.name)}
+                      alt={post.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <FaLinkedin className="w-7 h-7 text-white" />
+                  )}
                 </div>
                 <div className="ml-4">
                   <h2 className="text-xl font-semibold">{post.name}</h2>
-                  {/* Show that it's reposted by RET2 Systems, Inc. */}
-                  {post.name !== "RET2 Systems, Inc." && (
-                    <p className="text-sm text-gray-500">Reposted by RET2 Systems, Inc.</p>
+                  {/* Show that it's reposted by the retrieved company name */}
+                  {company && post.name !== company.name && (
+                    <p className="text-sm text-gray-500">Reposted by {company.name}</p>
                   )}
                 </div>
               </div>
 
               {/* Post Content */}
-              <p className="text-gray-700 text-left mb-4">{truncateContent(post.content)}</p>
+              <p className="text-gray-700 text-left mb-4 line-clamp-5">{post.content}</p>
 
               {/* Post Footer */}
               <div className="flex justify-between items-center">

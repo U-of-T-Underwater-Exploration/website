@@ -97,4 +97,3 @@ class LinkedInCompanyDatabase:
 
 linkedInPostDatabase = LinkedInPostDatabase(API_KEY, LINKEDIN_POST_DATABASE_ID)
 linkedInCompanyDatabase = LinkedInCompanyDatabase(API_KEY, LINKEDIN_COMPANY_DATABASE_ID)
-
