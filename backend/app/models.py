@@ -6,3 +6,7 @@ class LinkedInPost(BaseModel):
     content: str
     post_date: str
     engagement_count: int
+
+class LinkedInCompany(BaseModel):
+    name: str
+    pfp: str
