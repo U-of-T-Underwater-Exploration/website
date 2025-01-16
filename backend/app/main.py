@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from app.linkedin import router as linkedin_router
 from app.scheduler import start_scheduler
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
@@ -18,3 +19,17 @@ def shutdown_event():
 @app.get("/")
 def read_root():
     return {"message": "FastAPI with APScheduler is running!"}
+
+origins = [
+    "http://localhost:3000",  # React app running locally
+    "http://127.0.0.1:3000", # In case of using 127.0.0.1
+]
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,            # Allow these origins
+    allow_credentials=True,          # Allow cookies or authentication headers
+    allow_methods=["*"],             # Allow all HTTP methods (GET, POST, etc.)
+    allow_headers=["*"],             # Allow all headers (e.g., Authorization)
+)

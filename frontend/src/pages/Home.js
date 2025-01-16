@@ -5,6 +5,7 @@ import Hero from "../components/HomeSections/Hero";
 import Partners from "../components/HomeSections/Partners";
 import Mission from "../components/HomeSections/Mission";
 import Divisions from "../components/HomeSections/Divisions";
+import LinkedInPosts from "../components/HomeSections/LinkedInPosts";
 import DepthGauge from "../components/HomeSections/DepthGauge";
 import Timeline from "../components/HomeSections/Timeline";
 
@@ -67,6 +68,7 @@ const Home = () => {
       <Partners />
       <Timeline />
       <Divisions />
+      <LinkedInPosts />
 
       {/* Footer */}
       <Footer />
