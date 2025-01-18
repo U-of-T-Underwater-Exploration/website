@@ -7,7 +7,7 @@ from email.mime.multipart import MIMEMultipart
 
 router = APIRouter()
 
-@router.post("/send-email/")
+@router.post("/send-email")
 async def send_email(request: Email):
     # sends email to self containing info in the request
     try:
@@ -18,6 +18,7 @@ async def send_email(request: Email):
         message["Subject"] = f"WEBSITE: {request.subject}"
         
         # Email body with HTML formatting
+        formatted_body = request.body.replace('\n', '<br>')
         email_body = f"""
         <html>
             <body>
@@ -25,7 +26,7 @@ async def send_email(request: Email):
                 <p>{request.email}</p>
                 <br><br>
                 <p><strong>Message:</strong></p>
-                <p>{request.body}</p>
+                <p>{formatted_body}</p>
             </body>
         </html>
         """
