@@ -6,7 +6,7 @@ import re
 router = APIRouter()
 
 @router.get('/linkedin_posts')
-async def get_linkedin_posts():
+async def get_linkedin_posts(): # cap at 6
     # Retrieve posts and reposts in order of most recent
     posts = linkedInPostDatabase.list_posts()
 
@@ -24,7 +24,7 @@ async def get_linkedin_company():
     # Retrieve posts and reposts in order of most recent
     company = linkedInCompanyDatabase.list_companies()
 
-    return company[0]
+    return company[1]
 
 def parse_post_date(post_date):
     """Convert a human-readable post_date to a datetime object."""
