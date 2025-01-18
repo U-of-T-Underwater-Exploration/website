@@ -10,3 +10,8 @@ class LinkedInPost(BaseModel):
 class LinkedInCompany(BaseModel):
     name: str
     pfp: str
+
+class Email(BaseModel):
+    email: str
+    subject: str
+    body: str

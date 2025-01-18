@@ -17,3 +17,4 @@ LINKEDIN_PASSWORD = "random_pass_123"
 
 GMAIL_EMAIL = "utuxtesting@gmail.com"
 GMAIL_PASSWORD = "random_pass_123"
+GMAIL_APP_PASSWORD = "jydn vxiz xutx idqa"
