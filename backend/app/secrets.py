@@ -12,3 +12,8 @@ LINKEDIN_COMPANY_NAME = 'utux'
 
 LINKEDIN_EMAIL = "tylerlammey1@gmail.com"
 LINKEDIN_PASSWORD = "random_pass_123"
+
+# GMAIL
+
+GMAIL_EMAIL = "utuxtesting@gmail.com"
+GMAIL_PASSWORD = "random_pass_123"
