@@ -17,7 +17,8 @@ async def get_linkedin_posts(): # cap at 6
         reverse=True
     )
 
-    return sorted_posts
+    # return the 6 most recent posts
+    return sorted_posts[:6]
 
 @router.get('/linkedin_company')
 async def get_linkedin_company():
