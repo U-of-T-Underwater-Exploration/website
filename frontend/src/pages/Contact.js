@@ -58,97 +58,106 @@ const Contact = () => {
       <Header />
 
       {/* Main Content */}
-      <main className="flex-grow flex flex-col justify-center items-center p-8">
-        <div className="w-full max-w-3xl bg-white shadow-lg rounded-2xl p-8">
-          {/* Header Section */}
-          <h1 className="text-4xl font-extrabold text-gray-900 mb-4">Get in Touch</h1>
-          <p className="text-lg text-gray-600 mb-8">
-            Whether you have a question, feedback, or just want to get involved, we're here to hear from you! Fill out the form below, or reach out directly via email at:{" "}
-            <a href="mailto:utux@example.com" className="text-blue-600 underline">
-              utux@example.com
-            </a>
-          </p>
+      <main className="flex-grow flex justify-center items-center p-8 pt-20">
+        {/* Contact Section */}
+        <div className="w-full max-w-7xl flex bg-gradient-to-r from-[#001f3d] to-[#003c6f] shadow-xl rounded-lg overflow-hidden">
+          {/* Left Card (Text) */}
+          <div className="w-1/2 p-8 flex flex-col justify-center items-center">
+            <h1 className="text-4xl font-bold text-white mb-6 text-center">
+              <strong>Contact Us</strong>
+            </h1>
+            <p className="text-lg text-white mb-4 text-center">
+              We're excited to hear from you! Whether you have a question, suggestion, or want to get involved, fill out the form on the right or reach out directly at{" "}
+              <a href="mailto:utux@example.com" className="text-blue-400 hover:underline">
+                utux@example.com
+              </a>.
+            </p>
+            <p className="text-md text-white mb-6 text-center">
+              If you're passionate about our mission and want to contribute, don't hesitate to send us a message. We love collaborating with new people!
+            </p>
+          </div>
 
-          <p className="text-md text-gray-600 mb-8">
-            We love connecting with like-minded individuals. If you want to contribute or get involved in our projects, don't hesitate to send us a message!
-          </p>
+          {/* Vertical Divider */}
+          <div className="w-px bg-gray-300 mx-5 my-4 h-auto" style={{ minHeight: 'calc(100% - 2rem)' }}></div>
 
-          {/* Contact Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Email Address */}
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                Your Email Address
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your-email@example.com"
-                className="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500 p-3 text-base"
-              />
-            </div>
+          {/* Right Card (Form) */}
+          <div className="w-1/2 p-8">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Email Address */}
+              <div>
+                <label htmlFor="email" className="block text-lg font-medium text-white">
+                  Your Email Address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your-email@example.com"
+                  className="mt-3 block w-full rounded-lg border-gray-300 shadow-md focus:ring-2 focus:ring-blue-500 p-4 text-base"
+                />
+              </div>
 
-            {/* Title */}
-            <div>
-              <label htmlFor="title" className="block text-sm font-medium text-gray-700">
-                Title
-              </label>
-              <input
-                type="text"
-                id="title"
-                name="title"
-                required
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="Subject"
-                className="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500 p-3 text-base"
-              />
-            </div>
+              {/* Title */}
+              <div>
+                <label htmlFor="title" className="block text-lg font-medium text-white">
+                  Subject
+                </label>
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  required
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Message Subject"
+                  className="mt-3 block w-full rounded-lg border-gray-300 shadow-md focus:ring-2 focus:ring-blue-500 p-4 text-base"
+                />
+              </div>
 
-            {/* Message */}
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-700">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                rows="6"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Write your message here..."
-                className="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500 p-3 text-base"
-              ></textarea>
-            </div>
+              {/* Message */}
+              <div>
+                <label htmlFor="message" className="block text-lg font-medium text-white">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows="6"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Write your message here..."
+                  className="mt-3 block w-full rounded-lg border-gray-300 shadow-md focus:ring-2 focus:ring-blue-500 p-4 text-base"
+                ></textarea>
+              </div>
 
-            {/* Submit Button */}
-            <div className="text-center">
-              <button
-                type="submit"
-                className="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "Sending..." : "Send Message"}
-              </button>
-            </div>
-          </form>
+              {/* Submit Button */}
+              <div className="text-center">
+                <button
+                  type="submit"
+                  className="w-full bg-blue-600 text-white font-semibold py-4 px-8 rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Sending..." : "Send Message"}
+                </button>
+              </div>
+            </form>
 
-          {/* Error message */}
-          {submissionError && (
-            <p className="mt-4 text-red-600 text-center">{submissionError}</p>
-          )}
+            {/* Error message */}
+            {submissionError && (
+              <p className="mt-4 text-red-600 text-center font-semibold">{submissionError}</p>
+            )}
 
-          {/* Success message */}
-          {successMessage && (
-            <div className="mt-4 p-3 bg-green-100 text-green-800 rounded-md text-center">
-              {successMessage}
-            </div>
-          )}
+            {/* Success message */}
+            {successMessage && (
+              <div className="mt-4 p-4 bg-green-100 text-green-800 rounded-md text-center font-semibold">
+                {successMessage}
+              </div>
+            )}
+          </div>
         </div>
       </main>
 
