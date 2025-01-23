@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.notion import linkedInPostDatabase, linkedInCompanyDatabase
+from app.notion_db.linkedin import linkedInPostDatabase, linkedInCompanyDatabase
 from datetime import datetime, timedelta
 import re
 

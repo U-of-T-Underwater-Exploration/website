@@ -1,6 +1,6 @@
 from apscheduler.schedulers.background import BackgroundScheduler
 import time
-from app.notion import linkedInPostDatabase
+from app.notion_db.linkedin import linkedInPostDatabase
 from linkedin_api import Linkedin
 from app.secrets import LINKEDIN_EMAIL, LINKEDIN_PASSWORD, LINKEDIN_COMPANY_NAME
 from app.models import LinkedInPost

@@ -15,3 +15,10 @@ class Email(BaseModel):
     email: str
     subject: str
     body: str
+
+class Sponsor(BaseModel):
+    name: str
+    rank: str
+    logo_url: str
+    website: str
+    
