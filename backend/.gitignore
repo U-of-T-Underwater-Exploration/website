@@ -3,4 +3,4 @@ __pycache__/
 *.py[cod]
 
 # misc
-backend/app/secrets.py
+app/secrets.py
