@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FaLinkedin } from "react-icons/fa";
 import axios from "axios";
+import config from '../../config';
 
 const LinkedInPosts = () => {
   const [posts, setPosts] = useState([]);
@@ -11,11 +12,11 @@ const LinkedInPosts = () => {
     const fetchPostsAndCompany = async () => {
       try {
         // Fetch posts
-        const postsResponse = await axios.get("http://127.0.0.1:8000/linkedin/linkedin_posts");
+        const postsResponse = await axios.get(config.API_URL + "/linkedin/linkedin_posts");
         setPosts(postsResponse.data);
 
         // Fetch company
-        const companyResponse = await axios.get("http://127.0.0.1:8000/linkedin/linkedin_company");
+        const companyResponse = await axios.get(config.API_URL + "/linkedin/linkedin_company");
         setCompany(companyResponse.data);
       } catch (error) {
         console.error("Error fetching data:", error);

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import config from '../config';
 
 const Contact = () => {
   // State to manage form inputs
@@ -25,7 +26,7 @@ const Contact = () => {
     };
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/email/send-email", {
+      const response = await fetch(config.API_URL + "/email/send-email", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
