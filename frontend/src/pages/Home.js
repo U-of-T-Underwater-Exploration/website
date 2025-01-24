@@ -60,7 +60,7 @@ const Home = () => {
   return (
     <div className="relative min-h-screen overflow-hidden">
       {/* Header */}
-      <Header />
+      <Header color="white" />
 
       {/* Sections */}
       <Hero />
