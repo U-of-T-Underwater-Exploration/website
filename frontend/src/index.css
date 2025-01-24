@@ -2,3 +2,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Universal scrollbar styles */
+::-webkit-scrollbar {
+    width: 12px !important; /* Slightly bigger scrollbar width */
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+    background: rgb(0, 0, 0) !important; /* Semi-transparent track color */
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, rgba(37, 99, 235), rgba(6, 20, 66)) !important; /* Semi-transparent thumb gradient */
+    border-radius: 12px !important; /* More rounded corners */
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, rgba(37, 99, 235), rgb(8, 36, 97)) !important; /* Hover gradient */
+}
