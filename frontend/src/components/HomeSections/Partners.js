@@ -5,7 +5,9 @@ import config from '../../config';
 // Partner Section Component
 const Partners = () => {
   // State to store partner data
-  const [partners, setPartners] = useState([]);
+  const [partners, setPartners] = useState([
+    { name: "University of Toronto", logo_url: uoftLogo } // Preload U of T logo
+  ]);
 
   // Fetch partner data from the API
   useEffect(() => {
@@ -23,7 +25,7 @@ const Partners = () => {
         // Duplicating each partner to appear twice
         const partnersWithDuplicates = [...updatedPartners, ...updatedPartners];
 
-        setPartners(partnersWithDuplicates); // Set the updated data to state
+        setPartners(partnersWithDuplicates); // Update with fetched data
       } catch (error) {
         console.error("Error fetching partner data:", error);
       }
@@ -56,7 +58,7 @@ const Partners = () => {
     animation: "scroll 20s linear infinite",
     width: "200%", // Ensures continuous scroll
     marginBottom: "50px",
-    backgroundColor: "#111827", // Tailwind's bg-gray-900 color
+    backgroundColor: "#204AC1", // Updated color
   };
 
   const logoWrapperStyle = {
@@ -77,15 +79,36 @@ const Partners = () => {
     <section style={sectionStyle}>
       {/* Background Layer */}
       <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          backgroundColor: "#111827", // Tailwind's bg-gray-900 color
-          zIndex: 0,
-        }}
-      ></div>
+  style={{
+    position: "absolute",
+    inset: 0,
+    width: "100%",
+    height: "100%",
+    zIndex: 0,
+    display: "flex",
+    flexDirection: "column",
+  }}
+>
+  {/* Smooth Fade at the Top */}
+  <div
+    style={{
+      flex: 1,
+      background: "linear-gradient(to bottom, #111827 70%, #204AC1 80%)",
+    }}
+  ></div>
+  
+  {/* Logo Container */}
+  <div style={logoContainerStyle}></div>
+
+  {/* Smooth Fade at the Bottom */}
+  <div
+    style={{
+      flex: 1,
+      background: "linear-gradient(to top, #111827 40%, #204AC1 50%)",
+    }}
+  ></div>
+</div>
+
 
       {/* Partner Section Content */}
       <div style={{ position: "relative", marginBottom: 60, zIndex: 10 }}>
@@ -93,7 +116,7 @@ const Partners = () => {
       </div>
 
       {/* Partner Logos */}
-      <div style={logoContainerStyle}>
+      <div style={{ ...logoContainerStyle, position: "relative", zIndex: 10 }}>
         {partners.map((partner, index) => (
           <div key={index} style={logoWrapperStyle}>
             <img
