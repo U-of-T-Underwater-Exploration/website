@@ -58,7 +58,7 @@ const Partners = () => {
     animation: "scroll 20s linear infinite",
     width: "200%", // Ensures continuous scroll
     marginBottom: "50px",
-    backgroundColor: "#204AC1", // Updated color
+    backgroundColor: "#ccdafc", // Updated color
   };
 
   const logoWrapperStyle = {
@@ -93,7 +93,7 @@ const Partners = () => {
   <div
     style={{
       flex: 1,
-      background: "linear-gradient(to bottom, #111827 70%, #204AC1 80%)",
+      background: "linear-gradient(to bottom, #111827 70%, #ccdafc 80%)",
     }}
   ></div>
   
@@ -104,7 +104,7 @@ const Partners = () => {
   <div
     style={{
       flex: 1,
-      background: "linear-gradient(to top, #111827 40%, #204AC1 50%)",
+      background: "linear-gradient(to top, #111827 40%, #ccdafc 50%)",
     }}
   ></div>
 </div>
