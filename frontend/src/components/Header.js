@@ -30,7 +30,6 @@ const Header = ({ color = "blue-950" }) => {
               { path: "/", label: "Home" },
               { path: "/about-us", label: "About Us" },
               { path: "/contact", label: "Contact" },
-              { path: "/events", label: "Events" },
             ].map(({ path, label }) => (
               <li key={path}>
                 <Link
