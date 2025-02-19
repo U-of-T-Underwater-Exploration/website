@@ -69,8 +69,8 @@ const Contact = () => {
             </h1>
             <p className="text-lg text-white mb-4 text-center">
               We're excited to hear from you! Whether you have a question, suggestion, or want to get involved, fill out the form on the right or reach out directly at{" "}
-              <a href="mailto:utux@example.com" className="text-blue-400 hover:underline">
-                utux@example.com
+              <a href="mailto:contact@utux.ca" className="text-blue-400 hover:underline">
+                contact@utux.ca
               </a>.
             </p>
             <p className="text-md text-white mb-6 text-center">
