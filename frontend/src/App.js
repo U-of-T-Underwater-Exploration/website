@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
 import Contact from './pages/Contact';
-import Events from './pages/Events';
 
 const App = () => (
   <Router>
@@ -14,7 +13,6 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/events" element={<Events />} />
         </Routes>
       </main>
     </div>
