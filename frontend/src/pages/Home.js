@@ -7,6 +7,7 @@ import Divisions from "../components/HomeSections/Divisions";
 import LinkedInPosts from "../components/HomeSections/LinkedInPosts";
 import DepthGauge from "../components/HomeSections/DepthGauge";
 import Timeline from "../components/HomeSections/Timeline";
+import Navbar from "../components/Navbar";
 
 const Home = () => {
   const [showScrollUp, setShowScrollUp] = useState(false);
