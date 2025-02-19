@@ -34,7 +34,6 @@ const Partners = () => {
     fetchPartners();
   }, []);
 
-  // Styles
   const sectionStyle = {
     position: "relative",
     padding: "40px 0",
@@ -58,12 +57,11 @@ const Partners = () => {
 
   const logoContainerStyle = {
     display: "flex",
-    justifyContent: "center", // Center logos
+    justifyContent: "space-between", // Spreads logos evenly
     alignItems: "center",
     animation: "scroll 20s linear infinite",
     width: "200%", // Ensures continuous scroll
-    marginBottom: "50px",
-    backgroundColor: "#ccdafc", // Updated color
+    marginBottom: "50",
   };
 
   const logoWrapperStyle = {
@@ -71,7 +69,6 @@ const Partners = () => {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    padding: "0 20px", // Space out logos a little bit
   };
 
   const logoStyle = {

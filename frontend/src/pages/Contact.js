@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import Header from "../components/Header";
+import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import config from '../config';
+import config from "../config";
 
 const Contact = () => {
   // State to manage form inputs
@@ -44,10 +44,14 @@ const Contact = () => {
         }, 3000);
       } else {
         const errorData = await response.json();
-        setSubmissionError(errorData.message || "An error occurred. Please try again.");
+        setSubmissionError(
+          errorData.message || "An error occurred. Please try again."
+        );
       }
     } catch (error) {
-      setSubmissionError("An error occurred. Please check your connection and try again.");
+      setSubmissionError(
+        "An error occurred. Please check your connection and try again."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -56,7 +60,7 @@ const Contact = () => {
   return (
     <div className="relative min-h-screen flex flex-col bg-gray-50">
       {/* Include the existing Header */}
-      <Header />
+      <Navbar />
 
       {/* Main Content */}
       <main className="flex-grow flex justify-center items-center p-8 pt-20">
@@ -68,25 +72,39 @@ const Contact = () => {
               <strong>Contact Us</strong>
             </h1>
             <p className="text-lg text-white mb-4 text-center">
-              We're excited to hear from you! Whether you have a question, suggestion, or want to get involved, fill out the form on the right or reach out directly at{" "}
-              <a href="mailto:contact@utux.ca" className="text-blue-400 hover:underline">
+              We're excited to hear from you! Whether you have a question,
+              suggestion, or want to get involved, fill out the form on the
+              right or reach out directly at{" "}
+              <a
+                href="mailto:contact@utux.ca"
+                className="text-blue-400 hover:underline"
+              >
                 contact@utux.ca
-              </a>.
+              </a>
+              .
             </p>
             <p className="text-md text-white mb-6 text-center">
-              If you're passionate about our mission and want to contribute, don't hesitate to send us a message. We love collaborating with new people!
+              If you're passionate about our mission and want to contribute,
+              don't hesitate to send us a message. We love collaborating with
+              new people!
             </p>
           </div>
 
           {/* Vertical Divider */}
-          <div className="w-px bg-gray-300 mx-5 my-4 h-auto" style={{ minHeight: 'calc(100% - 2rem)' }}></div>
+          <div
+            className="w-px bg-gray-300 mx-5 my-4 h-auto"
+            style={{ minHeight: "calc(100% - 2rem)" }}
+          ></div>
 
           {/* Right Card (Form) */}
           <div className="w-1/2 p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Email Address */}
               <div>
-                <label htmlFor="email" className="block text-lg font-medium text-white">
+                <label
+                  htmlFor="email"
+                  className="block text-lg font-medium text-white"
+                >
                   Your Email Address
                 </label>
                 <input
@@ -103,7 +121,10 @@ const Contact = () => {
 
               {/* Title */}
               <div>
-                <label htmlFor="title" className="block text-lg font-medium text-white">
+                <label
+                  htmlFor="title"
+                  className="block text-lg font-medium text-white"
+                >
                   Subject
                 </label>
                 <input
@@ -120,7 +141,10 @@ const Contact = () => {
 
               {/* Message */}
               <div>
-                <label htmlFor="message" className="block text-lg font-medium text-white">
+                <label
+                  htmlFor="message"
+                  className="block text-lg font-medium text-white"
+                >
                   Message
                 </label>
                 <textarea
@@ -149,7 +173,9 @@ const Contact = () => {
 
             {/* Error message */}
             {submissionError && (
-              <p className="mt-4 text-red-600 text-center font-semibold">{submissionError}</p>
+              <p className="mt-4 text-red-600 text-center font-semibold">
+                {submissionError}
+              </p>
             )}
 
             {/* Success message */}
