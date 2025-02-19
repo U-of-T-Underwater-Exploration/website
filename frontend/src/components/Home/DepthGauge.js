@@ -1,9 +1,9 @@
 import React from 'react';
 
 const DepthGauge = ({ depth, size = 120 }) => {
-  const gaugeColor = "#00bfff";
+  const gaugeColor = "#ccdafc";
   const backgroundColor = "#1e1e1e";
-  const digitalColor = "#00bfff";
+  const digitalColor = "#ccdafc";
 
   const ticks = [];
   for (let i = 0; i <= 1000; i += 250) {

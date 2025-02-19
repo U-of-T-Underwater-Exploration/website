@@ -1,9 +1,9 @@
 from notion_client import Client
-from app.secrets import API_KEY, LINKEDIN_DATABASE_ID
-from app.models import LinkedInPost
+from app.secrets import API_KEY, LINKEDIN_POST_DATABASE_ID, LINKEDIN_COMPANY_DATABASE_ID
+from app.models import LinkedInPost, LinkedInCompany
 
 
-class NotionLinkedInDatabase:
+class LinkedInPostDatabase:
     def __init__(self, token: str, database_id: str):
         self.notion = Client(auth=token)
         self.database_id = database_id
@@ -65,4 +65,35 @@ class NotionLinkedInDatabase:
         else:
             return f"Post with ID {permalink} not found."
 
-LinkedInDatabase = NotionLinkedInDatabase(API_KEY, LINKEDIN_DATABASE_ID)
+class LinkedInCompanyDatabase:
+    def __init__(self, token: str, database_id: str):
+        self.notion = Client(auth=token)
+        self.database_id = database_id
+    
+    def list_companies(self, sort_by="name", direction="ascending"):
+        """
+        Retrieve all companies from the database
+        sort_by: property to sort by (e.g., "name")
+        direction: "ascending" or "descending"
+        """
+        response = self.notion.databases.query(
+            database_id=self.database_id,
+            sorts=[{
+                "property": sort_by,
+                "direction": direction
+            }]
+        )
+        
+        companies = []
+        for page in response['results']:
+            props = page['properties']
+            company = LinkedInCompany(
+                name=props['name']['title'][0]['text']['content'] if props['name']['title'] else "",
+                pfp=props['pfp']['rich_text'][0]['text']['content'] if props['pfp']['rich_text'] else ""
+            )
+            companies.append(company)
+            
+        return companies
+
+linkedInPostDatabase = LinkedInPostDatabase(API_KEY, LINKEDIN_POST_DATABASE_ID)
+linkedInCompanyDatabase = LinkedInCompanyDatabase(API_KEY, LINKEDIN_COMPANY_DATABASE_ID)

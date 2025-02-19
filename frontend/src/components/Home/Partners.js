@@ -1,25 +1,39 @@
-import React from "react";
-import bestech from "../../assets/sponsors/bestech.png";
-import gus from "../../assets/sponsors/gus.jpg";
-import totaleto from "../../assets/sponsors/totaleto.png";
+import React, { useEffect, useState } from "react";
+import uoftLogo from "../../assets/uoft.png"; // Import the uoft.png logo
+import config from "../../config";
 
-// Partner data for easy scalability
-const partnerData = [
-  { src: bestech, alt: "Bestech" },
-  { src: totaleto, alt: "Total ETO" },
-  { src: gus, alt: "Gus" },
-  { src: bestech, alt: "Bestech" },
-  { src: totaleto, alt: "Total ETO" },
-  { src: gus, alt: "Gus" },
-  { src: bestech, alt: "Bestech" },
-  { src: totaleto, alt: "Total ETO" },
-  { src: gus, alt: "Gus" },
-  { src: bestech, alt: "Bestech" },
-  { src: totaleto, alt: "Total ETO" },
-  { src: gus, alt: "Gus" },
-];
-
+// Partner Section Component
 const Partners = () => {
+  // State to store partner data
+  const [partners, setPartners] = useState([
+    { name: "University of Toronto", logo_url: uoftLogo }, // Preload U of T logo
+  ]);
+
+  // Fetch partner data from the API
+  useEffect(() => {
+    const fetchPartners = async () => {
+      try {
+        const response = await fetch(config.API_URL + "/sponsors");
+        const data = await response.json();
+
+        // Adding uoft.png to the list manually
+        const updatedPartners = [
+          ...data,
+          { name: "University of Toronto", logo_url: uoftLogo },
+        ];
+
+        // Duplicating each partner to appear twice
+        const partnersWithDuplicates = [...updatedPartners, ...updatedPartners];
+
+        setPartners(partnersWithDuplicates); // Update with fetched data
+      } catch (error) {
+        console.error("Error fetching partner data:", error);
+      }
+    };
+
+    fetchPartners();
+  }, []);
+
   // Styles
   const sectionStyle = {
     position: "relative",
@@ -44,11 +58,12 @@ const Partners = () => {
 
   const logoContainerStyle = {
     display: "flex",
-    justifyContent: "space-between", // Spreads logos evenly
+    justifyContent: "center", // Center logos
     alignItems: "center",
     animation: "scroll 20s linear infinite",
     width: "200%", // Ensures continuous scroll
-    marginBottom: "50",
+    marginBottom: "50px",
+    backgroundColor: "#ccdafc", // Updated color
   };
 
   const logoWrapperStyle = {
@@ -56,6 +71,7 @@ const Partners = () => {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
+    padding: "0 20px", // Space out logos a little bit
   };
 
   const logoStyle = {
@@ -85,17 +101,10 @@ const Partners = () => {
       </div>
 
       {/* Partner Logos */}
-      <div style={logoContainerStyle}>
-        {partnerData.map((partner, index) => (
+      <div style={{ ...logoContainerStyle, position: "relative", zIndex: 10 }}>
+        {partners.map((partner, index) => (
           <div key={index} style={logoWrapperStyle}>
-            <img src={partner.src} alt={partner.alt} style={logoStyle} />
-          </div>
-        ))}
-
-        {/* Duplicate Logos for Continuous Scrolling */}
-        {partnerData.map((partner, index) => (
-          <div key={`duplicate-${index}`} style={logoWrapperStyle}>
-            <img src={partner.src} alt={partner.alt} style={logoStyle} />
+            <img src={partner.logo_url} alt={partner.name} style={logoStyle} />
           </div>
         ))}
       </div>

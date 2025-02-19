@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import Footer from "../components/Footer";
-import Hero from "../components/Home/Hero";
-import Partners from "../components/Home/Partners";
-import Mission from "../components/Home/Mission";
-import Divisions from "../components/Divisions";
-import DepthGauge from "../components/Home/DepthGauge";
-import Timeline from "../components/Home/Timeline";
-import Navbar from "../components/Navbar";
+import Hero from "../components/HomeSections/Hero";
+import Partners from "../components/HomeSections/Partners";
+import Mission from "../components/HomeSections/Mission";
+import Divisions from "../components/HomeSections/Divisions";
+import LinkedInPosts from "../components/HomeSections/LinkedInPosts";
+import DepthGauge from "../components/HomeSections/DepthGauge";
+import Timeline from "../components/HomeSections/Timeline";
 
 const Home = () => {
   const [showScrollUp, setShowScrollUp] = useState(false);
@@ -67,6 +67,7 @@ const Home = () => {
       <Partners />
       <Timeline />
       <Divisions />
+      <LinkedInPosts />
 
       {/* Footer */}
       <Footer />
