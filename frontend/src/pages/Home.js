@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
-import Header from "../components/Header";
 import Footer from "../components/Footer";
-import Hero from "../components/HomeSections/Hero";
-import Partners from "../components/HomeSections/Partners";
-import Mission from "../components/HomeSections/Mission";
-import Divisions from "../components/HomeSections/Divisions";
-import DepthGauge from "../components/HomeSections/DepthGauge";
-import Timeline from "../components/HomeSections/Timeline";
+import Hero from "../components/Home/Hero";
+import Partners from "../components/Home/Partners";
+import Mission from "../components/Home/Mission";
+import Divisions from "../components/Divisions";
+import DepthGauge from "../components/Home/DepthGauge";
+import Timeline from "../components/Home/Timeline";
+import Navbar from "../components/Navbar";
 
 const Home = () => {
   const [showScrollUp, setShowScrollUp] = useState(false);
@@ -57,9 +57,9 @@ const Home = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden bg-gray-900">
       {/* Header */}
-      <Header />
+      <Navbar />
 
       {/* Sections */}
       <Hero />

@@ -1,13 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const Header = () => (
-  <header className="absolute top-0 left-0 w-full z-20">
+const Navbar = () => (
+  <div className="absolute top-0 left-0 w-full z-20">
     <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
       {/* Logo */}
       <div>
         <Link to="/" className="text-white text-2xl font-bold">
-          UTUX
+          <img className="w-20 h-full" src="logo.png" alt="UTUX"></img>
         </Link>
       </div>
 
@@ -49,7 +49,7 @@ const Header = () => (
         </ul>
       </nav>
     </div>
-  </header>
+  </div>
 );
 
-export default Header;
+export default Navbar;

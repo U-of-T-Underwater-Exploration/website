@@ -2,14 +2,10 @@ import React from "react";
 
 import { FaBolt, FaCogs, FaFileCode, FaCodepen } from "react-icons/fa";
 
-const WhatWeDo = () => (
-  <section className="relative py-40 text-white">
-    {/* Background Color */}
-    <div className="absolute inset-0 w-full h-full bg-gray-900 z-0"></div>
-
-    {/* Divisions Section */}
+const Divisions = () => (
+  <section className="relative py-40 text-white bg-gray-900">
     <div className="relative z-10 max-w-6xl mx-auto text-center">
-      <h2 className="text-3xl font-bold text-shadow-lg mb-9">Divisions</h2>
+      <h2 className="text-3xl font-bold text-shadow-lg mb-20">Divisions</h2>
 
       {/* Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -26,8 +22,9 @@ const WhatWeDo = () => (
               background: "#262e409f",
               border: "1px solid #303a52",
               boxShadow: "0px 10px 35px -14px rgba(0,0,0,0.75)",
+              right: -140,
             }}
-            className="relative z-50 w-20 h-20 rounded-xl flex items-center justify-center"
+            className="relative right-01 z-50 w-20 h-20 rounded-xl flex items-center justify-center"
           >
             <FaBolt className="w-30 h-full" />
           </div>
@@ -46,10 +43,10 @@ const WhatWeDo = () => (
           ></div>
 
           <div className="mt-10">
-            <h2 className="text-xl text-right font-semibold mb-2 text-shadow-sm">
+            <h2 className="text-xl text-left font-semibold mb-2 text-shadow-sm">
               Electrical
             </h2>
-            <p className="text-gray-300 text-right text-shadow-sm">
+            <p className="text-gray-300 text-left text-shadow-sm">
               We design and develop innovative underwater technologies, pushing
               the boundaries of what’s possible.
             </p>
@@ -69,6 +66,7 @@ const WhatWeDo = () => (
               background: "#262e409f",
               border: "1px solid #303a52",
               boxShadow: "0px 10px 35px -14px rgba(0,0,0,0.75)",
+              right: -140,
             }}
             className="relative z-50 w-20 h-20 rounded-xl flex items-center justify-center"
           >
@@ -89,10 +87,10 @@ const WhatWeDo = () => (
           ></div>
 
           <div className="mt-10">
-            <h2 className="text-xl text-right font-semibold mb-2 text-shadow-sm">
+            <h2 className="text-xl text-left font-semibold mb-2 text-shadow-sm">
               Mechanical
             </h2>
-            <p className="text-gray-300 text-right text-shadow-sm">
+            <p className="text-gray-300 text-left text-shadow-sm">
               We design and develop innovative underwater technologies, pushing
               the boundaries of what’s possible.
             </p>
@@ -112,6 +110,7 @@ const WhatWeDo = () => (
               background: "#262e409f",
               border: "1px solid #303a52",
               boxShadow: "0px 10px 35px -14px rgba(0,0,0,0.75)",
+              right: -140,
             }}
             className="relative z-50 w-20 h-20 rounded-xl flex items-center justify-center"
           >
@@ -132,10 +131,10 @@ const WhatWeDo = () => (
           ></div>
 
           <div className="mt-10">
-            <h2 className="text-xl text-right font-semibold mb-2 text-shadow-sm">
+            <h2 className="text-xl text-left font-semibold mb-2 text-shadow-sm">
               Software
             </h2>
-            <p className="text-gray-300 text-right text-shadow-sm">
+            <p className="text-gray-300 text-left text-shadow-sm">
               We design and develop innovative underwater technologies, pushing
               the boundaries of what’s possible.
             </p>
@@ -155,6 +154,7 @@ const WhatWeDo = () => (
               background: "#262e409f",
               border: "1px solid #303a52",
               boxShadow: "0px 10px 35px -14px rgba(0,0,0,0.75)",
+              right: -140,
             }}
             className="relative z-50 w-20 h-20 rounded-xl flex items-center justify-center"
           >
@@ -166,7 +166,7 @@ const WhatWeDo = () => (
               height: "100px",
               width: "100px",
               position: "absolute",
-              bottom: "0",
+              top: "0",
               right: "0",
               background: "radial-gradient(blue, #658ff0)",
               filter: "blur(80px)",
@@ -175,10 +175,10 @@ const WhatWeDo = () => (
           ></div>
 
           <div className="mt-10">
-            <h2 className="text-xl text-right font-semibold mb-2 text-shadow-sm">
+            <h2 className="text-xl text-left font-semibold mb-2 text-shadow-sm">
               Structure & Simulation
             </h2>
-            <p className="text-gray-300 text-right text-shadow-sm">
+            <p className="text-gray-300 text-left text-shadow-sm">
               We design and develop innovative underwater technologies, pushing
               the boundaries of what’s possible.
             </p>
@@ -189,4 +189,4 @@ const WhatWeDo = () => (
   </section>
 );
 
-export default WhatWeDo;
+export default Divisions;

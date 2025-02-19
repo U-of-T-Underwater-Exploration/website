@@ -1,16 +1,22 @@
 import React from "react";
-import uoftLogo from "../../assets/uoft.png";
-import ubcLogo from "../../assets/ubc.png";
-import totaleto from "../../assets/totaleto.png";
+import bestech from "../../assets/sponsors/bestech.png";
+import gus from "../../assets/sponsors/gus.jpg";
+import totaleto from "../../assets/sponsors/totaleto.png";
 
 // Partner data for easy scalability
 const partnerData = [
-  { src: uoftLogo, alt: "University of Toronto" },
+  { src: bestech, alt: "Bestech" },
   { src: totaleto, alt: "Total ETO" },
-  { src: ubcLogo, alt: "University of British Columbia" },
-  { src: uoftLogo, alt: "University of Toronto" },
+  { src: gus, alt: "Gus" },
+  { src: bestech, alt: "Bestech" },
   { src: totaleto, alt: "Total ETO" },
-  { src: ubcLogo, alt: "University of British Columbia" },
+  { src: gus, alt: "Gus" },
+  { src: bestech, alt: "Bestech" },
+  { src: totaleto, alt: "Total ETO" },
+  { src: gus, alt: "Gus" },
+  { src: bestech, alt: "Bestech" },
+  { src: totaleto, alt: "Total ETO" },
+  { src: gus, alt: "Gus" },
 ];
 
 const Partners = () => {
@@ -20,14 +26,19 @@ const Partners = () => {
     padding: "40px 0",
     overflow: "hidden",
     whiteSpace: "nowrap",
-    backgroundColor: "#1a202c", // Matches the bg-gray-900 from Tailwind CSS
+    backgroundColor: "#111827", // Matches the bg-gray-900 from Tailwind CSS
+    height: 600,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "column",
   };
 
   const titleStyle = {
     textAlign: "center",
     marginBottom: "16px",
     color: "white",
-    fontSize: "24px",
+    fontSize: "32px",
     fontWeight: "bold",
   };
 
@@ -48,11 +59,10 @@ const Partners = () => {
   };
 
   const logoStyle = {
-    maxWidth: "100px",
-    maxHeight: "100px",
+    maxWidth: "110px",
     objectFit: "contain",
-    borderRadius: "50%",
     filter: "grayscale(1)",
+    margin: "0px 100px",
   };
 
   return (
@@ -64,13 +74,13 @@ const Partners = () => {
           inset: 0,
           width: "100%",
           height: "100%",
-          backgroundColor: "#1a202c", // Matches Mission's dark blue background
+          backgroundColor: "#111827", // Matches Mission's dark blue background
           zIndex: 0,
         }}
       ></div>
 
       {/* Partner Section Content */}
-      <div style={{ position: "relative", marginBottom: 60, zIndex: 10 }}>
+      <div className="relative z-10 mb-20">
         <h2 style={titleStyle}>Our Partners</h2>
       </div>
 
