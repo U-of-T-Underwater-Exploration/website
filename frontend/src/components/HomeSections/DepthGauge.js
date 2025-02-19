@@ -24,26 +24,6 @@ const DepthGauge = ({ depth, size = 120 }) => {
         strokeWidth="2"
       />
     );
-
-    const labelX =
-      size / 2 + (size * 0.2917) * Math.cos((tickAngle * Math.PI) / 180);
-    const labelY =
-      size / 2 +
-      (size * 0.2917) * Math.sin((tickAngle * Math.PI) / 180) +
-      size * 0.0417;
-    ticks.push(
-      <text
-        key={`label-${i}`}
-        x={labelX}
-        y={labelY}
-        textAnchor="middle"
-        fontSize={size * 0.0833}
-        fill={gaugeColor}
-        fontFamily="'Share Tech Mono', monospace"
-      >
-        {i}
-      </text>
-    );
   }
 
   return (
@@ -53,19 +33,6 @@ const DepthGauge = ({ depth, size = 120 }) => {
       viewBox={`0 0 ${size} ${size}`}
       style={{ background: backgroundColor, borderRadius: '50%' }}
     >
-      {/* Glow Effect Definition */}
-      <defs>
-        <filter id="glow">
-          <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-          <feMerge>
-            <feMergeNode in="coloredBlur"/>
-            <feMergeNode in="coloredBlur"/>
-            <feMergeNode in="coloredBlur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-      </defs>
-
       {/* Gauge Circle */}
       <circle
         cx={size / 2}
@@ -76,20 +43,20 @@ const DepthGauge = ({ depth, size = 120 }) => {
         fill="none"
       />
       
-      {/* Ticks and Labels */}
+      {/* Ticks */}
       <g>
         {ticks}
       </g>
       
-      {/* Digital Display with Glow */}
+      {/* Digital Display (Centered) */}
       <text
         x={size / 2}
-        y={size * 0.65}
+        y={size * 0.55}
         textAnchor="middle"
         fontSize={size * 0.2}
         fill={digitalColor}
         fontFamily="'Share Tech Mono', monospace"
-        filter="url(#glow)"
+        dominantBaseline="middle"
       >
         {depth} m
       </text>
