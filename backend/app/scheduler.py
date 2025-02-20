@@ -25,15 +25,15 @@ def my_task():
             engagement_count=post['value']['com.linkedin.voyager.feed.render.UpdateV2']['socialDetail']['totalSocialActivityCounts']['numLikes']
         ))
 
-    # add posts that are not exact in database
-    for post in new_posts:
-        if post not in prev_posts:
-            linkedInPostDatabase.create_post(post)
-
     # remove posts that are not exact in new_posts
     for post in prev_posts:
         if post not in new_posts:
             linkedInPostDatabase.delete_post(post.permalink)
+
+    # add posts that are not exact in database
+    for post in new_posts:
+        if post not in prev_posts:
+            linkedInPostDatabase.create_post(post)
 
 # Initialize and configure the scheduler
 def start_scheduler():
