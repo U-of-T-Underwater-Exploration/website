@@ -21,4 +21,9 @@ class Sponsor(BaseModel):
     rank: str
     logo_url: str
     website: str
-    
+
+class TeamMember(BaseModel):
+    name: str
+    picture_url: str
+    linkedin_url: str
+    role: str
