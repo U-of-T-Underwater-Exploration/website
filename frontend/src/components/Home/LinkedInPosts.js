@@ -37,7 +37,7 @@ const LinkedInPosts = () => {
       <section className="relative py-40 text-white">
         <div className="absolute inset-0 w-full h-full bg-gray-900 z-0"></div>
         <div className="relative z-10 max-w-6xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-9">LinkedIn Posts</h2>
+          <h2 className="text-3xl font-bold text-blue-400 mb-9">LinkedIn Posts</h2>
           <p className="text-gray-400">Loading posts...</p>
         </div>
       </section>
@@ -51,7 +51,7 @@ const LinkedInPosts = () => {
 
       {/* Header */}
       <div className="relative z-10 max-w-6xl mx-auto text-center mb-8">
-        <h2 className="text-3xl font-bold text-shadow-lg mb-4">LinkedIn Posts</h2>
+        <h2 className="text-3xl font-bold text-blue-400 text-shadow-lg mb-20">LinkedIn Posts</h2>
       </div>
 
       {/* Posts Grid */}

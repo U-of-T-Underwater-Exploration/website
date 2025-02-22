@@ -3,7 +3,7 @@ import React from "react";
 function CurrentProject() {
   return (
     <section className="relative min-h-[400px]  h-auto flex flex-col items-center justify-center py-20 text-white text-center">
-      <h2 className="text-3xl font-bold text-shadow-lg mb-20">
+      <h2 className="text-4xl font-extrabold text-blue-400 text-shadow-lg mb-20">
         Future Project
       </h2>
 

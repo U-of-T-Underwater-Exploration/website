@@ -4,6 +4,8 @@ import Footer from "../components/Footer";
 import Divisions from "../components/Divisions";
 import OurTeam from "../components/AboutUs/OurTeam";
 import CurrentProject from "../components/AboutUs/CurrentProject";
+import OurSponsors from "../components/AboutUs/OurSponsors";
+import SponsorshipPackages from "../components/AboutUs/SponsorshipPackages";
 
 const AboutUs = () => (
   <div
@@ -14,6 +16,8 @@ const AboutUs = () => (
     <OurTeam />
     <Divisions />
     <CurrentProject />
+    <OurSponsors />
+    <SponsorshipPackages />
     <Footer />
   </div>
 );

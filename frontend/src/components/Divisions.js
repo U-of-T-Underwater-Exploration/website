@@ -5,7 +5,7 @@ import { FaBolt, FaCogs, FaFileCode, FaCodepen } from "react-icons/fa";
 const Divisions = () => (
   <section className="relative py-40 text-white bg-gray-900">
     <div className="relative z-10 max-w-6xl mx-auto text-center">
-      <h2 className="text-3xl font-bold text-shadow-lg mb-20">Divisions</h2>
+      <h2 className="text-3xl font-bold text-blue-400 text-shadow-lg mb-20">Divisions</h2>
 
       {/* Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">

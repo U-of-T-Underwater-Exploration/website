@@ -60,7 +60,7 @@ const Contact = () => {
   return (
     <div className="relative min-h-screen flex flex-col bg-gray-50">
       {/* Include the existing Header */}
-      <Navbar />
+      <Navbar textColor="black" />
 
       {/* Main Content */}
       <main className="flex-grow flex justify-center items-center p-8 pt-20">

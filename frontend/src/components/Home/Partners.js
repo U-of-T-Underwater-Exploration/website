@@ -94,7 +94,7 @@ const Partners = () => {
 
       {/* Partner Section Content */}
       <div className="relative z-10 mb-20">
-        <h2 style={titleStyle}>Our Partners</h2>
+        <h2 className="text-3xl font-bold text-blue-400 text-shadow-lg mb-20">Our Partners</h2>
       </div>
 
       {/* Partner Logos */}

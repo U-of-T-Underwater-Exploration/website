@@ -16,7 +16,7 @@ const Mission = () => (
 
       {/* Text Section */}
       <div className="w-full md:w-1/2 text-center md:text-right">
-        <h2 className="text-2xl md:text-3xl font-bold text-white">
+        <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
           Our Mission
         </h2>
         <p className="mt-4 text-gray-200">
