@@ -4,6 +4,7 @@ from app.endpoints.development import router as development_router
 from app.endpoints.email import router as email_router
 from app.endpoints.sponsors import router as sponsors_router
 from app.endpoints.our_team import router as our_team_router
+from app.endpoints.executives import router as executives_router
 from app.scheduler import start_scheduler
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -13,6 +14,7 @@ app.include_router(linkedin_router, tags=["linkedin"], prefix="/linkedin")
 app.include_router(email_router, tags=["email"], prefix="/email")
 app.include_router(sponsors_router, tags=["sponsors"], prefix="/sponsors")
 app.include_router(our_team_router, tags=["our_team"], prefix="/our_team")
+app.include_router(executives_router, tags=["executives"], prefix="/executives")
 app.include_router(development_router, tags=["development"], prefix="/development") # REMOVE WHEN IN PRODUCTION
 
 
