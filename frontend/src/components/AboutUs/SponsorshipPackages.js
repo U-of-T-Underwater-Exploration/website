@@ -20,7 +20,7 @@ function SponsorshipPackages() {
           </h2>
 
           <h3 className="text-left text-xl text-gray-200 font-medium ml-3 mt-6">
-            $CAD500
+            $500
           </h3>
 
           <div className="mt-5">
@@ -80,7 +80,7 @@ function SponsorshipPackages() {
           </h2>
 
           <h3 className="text-left text-xl text-gray-200 font-medium ml-3 mt-6">
-            $CAD1000
+            $1000
           </h3>
 
           <div className="mt-5">
@@ -162,7 +162,7 @@ function SponsorshipPackages() {
           </h2>
 
           <h3 className="text-left text-xl text-gray-200 font-medium ml-3 mt-6">
-            $CAD2500+
+            $2500+
           </h3>
 
           <div className="mt-5">

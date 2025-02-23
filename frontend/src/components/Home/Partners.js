@@ -74,7 +74,7 @@ const Partners = () => {
   const logoStyle = {
     maxWidth: "110px",
     objectFit: "contain",
-    filter: "grayscale(1)",
+    filter: "invert(1) brightness(1000%) grayscale(1)",
     margin: "0px 100px",
   };
 
@@ -99,11 +99,18 @@ const Partners = () => {
 
       {/* Partner Logos */}
       <div style={{ ...logoContainerStyle, position: "relative", zIndex: 10 }}>
-        {partners.map((partner, index) => (
-          <div key={index} style={logoWrapperStyle}>
-            <img src={partner.logo_url} alt={partner.name} style={logoStyle} />
-          </div>
-        ))}
+      {partners.map((partner, index) => (
+        <div key={index} style={logoWrapperStyle}>
+          <img
+            src={partner.logo_url}
+            alt={partner.name}
+            style={{
+              ...logoStyle,
+              filter: partner.logo_url === uoftLogo ? "none" : "invert(1) brightness(1000%) grayscale(1)",
+            }}
+          />
+        </div>
+      ))}
       </div>
 
       {/* Animation Styles */}

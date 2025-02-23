@@ -7,7 +7,7 @@ class OurTeamDatabase:
         self.notion = Client(auth=token)
         self.database_id = database_id
 
-    def list_team_members(self, sort_by="name", direction="ascending"):
+    def list_team_members(self, sort_by="role", direction="ascending"):
         """
         Retrieve all team members from the database
         sort_by: property to sort by (e.g., "name")
