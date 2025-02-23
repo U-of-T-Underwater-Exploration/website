@@ -25,7 +25,7 @@ async def get_linkedin_company():
     # Retrieve posts and reposts in order of most recent
     company = linkedInCompanyDatabase.list_companies()
 
-    return company[1]
+    return company[0]
 
 def parse_post_date(post_date):
     """Convert a human-readable post_date to a datetime object."""

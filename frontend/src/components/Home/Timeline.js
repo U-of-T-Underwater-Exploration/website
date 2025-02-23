@@ -63,7 +63,7 @@ const Timeline = () => {
       <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-blue-950 via-gray-800 to-gray-900 z-0"></div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4">
-        <h2 className="text-[32px] font-bold text-center text-blue-400 mb-20 text-shadow-lg">
+        <h2 className="text-[32px] font-extrabold text-center text-blue-400 mb-20 text-shadow-lg">
           Our Journey
         </h2>
 

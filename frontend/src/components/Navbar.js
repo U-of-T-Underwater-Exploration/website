@@ -46,14 +46,6 @@ const Navbar = ({ textColor = "white" }) => (
               Contact
             </Link>
           </li>
-          <li>
-            <Link
-              to="/events"
-              className={`text-${textColor} hover:text-gray-300 transition duration-300`}
-            >
-              Events
-            </Link>
-          </li>
         </ul>
       </nav>
     </div>

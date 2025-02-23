@@ -58,14 +58,14 @@ const Contact = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-gray-50">
+    <div className="relative min-h-screen flex flex-col bg-[#111827]">
       {/* Include the existing Header */}
-      <Navbar textColor="black" />
+      <Navbar />
 
       {/* Main Content */}
       <main className="flex-grow flex justify-center items-center p-8 pt-20">
         {/* Contact Section */}
-        <div className="w-full max-w-7xl flex bg-gradient-to-r from-[#001f3d] to-[#003c6f] shadow-xl rounded-lg overflow-hidden">
+        <div className="w-full max-w-7xl flex bg-transparent rounded-lg overflow-hidden">
           {/* Left Card (Text) */}
           <div className="w-1/2 p-8 flex flex-col justify-center items-center">
             <h1 className="text-4xl font-bold text-white mb-6 text-center">

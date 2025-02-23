@@ -29,7 +29,7 @@ const Footer = () => (
               <FaInstagram className="h-full w-6" />
             </a>
             <a
-              href="#"
+              href="https://www.linkedin.com/company/utux/posts/?feedView=all"
               target="_blank"
               rel="noopener noreferrer"
               className="social h-10 w-10 mx-3 flex rounded-lg items-center justify-center cursor-pointer bg-[#222939] hover:bg-transparent ease-in duration-200"
