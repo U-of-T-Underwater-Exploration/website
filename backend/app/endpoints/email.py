@@ -15,7 +15,8 @@ async def send_email(request: Email):
         message = MIMEMultipart()
         message["From"] = GMAIL_EMAIL
         message["To"] = GMAIL_EMAIL  # Sender and receiver are the same
-        message["Subject"] = f"WEBSITE: {request.subject}"
+        message["CC"] = request.email  # Add CC to the sender's email
+        message["Subject"] = f"utux.ca -- {request.subject}"
         
         # Email body with HTML formatting
         formatted_body = request.body.replace('\n', '<br>')
@@ -37,7 +38,9 @@ async def send_email(request: Email):
         with smtplib.SMTP("smtp.gmail.com", 587) as server:
             server.starttls()  # Secure the connection
             server.login(GMAIL_EMAIL, GMAIL_APP_PASSWORD)
-            server.sendmail(GMAIL_EMAIL, GMAIL_EMAIL, message.as_string())
+            
+            # Send the email to both GMAIL_EMAIL and request.email (including CC recipients)
+            server.sendmail(GMAIL_EMAIL, [GMAIL_EMAIL, request.email], message.as_string())
 
         # Return a success message
         return {"message": "Email sent successfully"}
