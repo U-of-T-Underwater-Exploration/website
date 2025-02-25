@@ -47,14 +47,6 @@ const Partners = () => {
     flexDirection: "column",
   };
 
-  const titleStyle = {
-    textAlign: "center",
-    marginBottom: "16px",
-    color: "white",
-    fontSize: "32px",
-    fontWeight: "bold",
-  };
-
   const logoContainerStyle = {
     display: "flex",
     justifyContent: "space-between", // Spreads logos evenly
@@ -94,23 +86,28 @@ const Partners = () => {
 
       {/* Partner Section Content */}
       <div className="relative z-10 mb-20">
-        <h2 className="text-4xl font-extrabold text-blue-400 text-shadow-lg mb-20">Our Partners</h2>
+        <h2 className="text-4xl font-extrabold text-blue-400 text-shadow-lg mb-20">
+          Our Partners
+        </h2>
       </div>
 
       {/* Partner Logos */}
       <div style={{ ...logoContainerStyle, position: "relative", zIndex: 10 }}>
-      {partners.map((partner, index) => (
-        <div key={index} style={logoWrapperStyle}>
-          <img
-            src={partner.logo_url}
-            alt={partner.name}
-            style={{
-              ...logoStyle,
-              filter: partner.logo_url === uoftLogo ? "none" : "invert(1) brightness(1000%) grayscale(1)",
-            }}
-          />
-        </div>
-      ))}
+        {partners.map((partner, index) => (
+          <div key={index} style={logoWrapperStyle}>
+            <img
+              src={partner.logo_url}
+              alt={partner.name}
+              style={{
+                ...logoStyle,
+                filter:
+                  partner.logo_url === uoftLogo
+                    ? "none"
+                    : "invert(1) brightness(1000%) grayscale(1)",
+              }}
+            />
+          </div>
+        ))}
       </div>
 
       {/* Animation Styles */}

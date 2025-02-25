@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { FaLinkedin } from "react-icons/fa";
 import axios from "axios";
-import config from '../../config';
+import config from "../../config";
+import Loader from "../Loader";
 
 const LinkedInPosts = () => {
   const [posts, setPosts] = useState([]);
@@ -12,11 +13,15 @@ const LinkedInPosts = () => {
     const fetchPostsAndCompany = async () => {
       try {
         // Fetch posts
-        const postsResponse = await axios.get(config.API_URL + "/linkedin/linkedin_posts");
+        const postsResponse = await axios.get(
+          config.API_URL + "/linkedin/linkedin_posts"
+        );
         setPosts(postsResponse.data);
 
         // Fetch company
-        const companyResponse = await axios.get(config.API_URL + "/linkedin/linkedin_company");
+        const companyResponse = await axios.get(
+          config.API_URL + "/linkedin/linkedin_company"
+        );
         setCompany(companyResponse.data);
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -34,24 +39,30 @@ const LinkedInPosts = () => {
 
   if (loading) {
     return (
-      <section className="relative py-40 text-white">
+      <section className="relative py-40 text-white transition-all">
         <div className="absolute inset-0 w-full h-full bg-gray-900 z-0"></div>
         <div className="relative z-10 max-w-6xl mx-auto text-center">
-          <h2 className="text-4xl font-extrabold text-blue-400 text-shadow-lg mb-20">LinkedIn Posts</h2>
-          <p className="text-gray-400">Loading posts...</p>
+          <h2 className="text-4xl font-extrabold text-blue-400 text-shadow-lg mb-20">
+            LinkedIn Posts
+          </h2>
+          <div className="flex items-center justify-center">
+            <Loader />
+          </div>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="relative py-10 text-white">
+    <section className="relative py-10 text-white transition-all">
       {/* Dark background */}
       <div className="absolute inset-0 w-full h-full bg-gray-900 z-0"></div>
 
       {/* Header */}
       <div className="relative z-10 max-w-6xl mx-auto text-center mb-8">
-        <h2 className="text-3xl font-extrabold text-blue-400 text-shadow-lg mb-20">LinkedIn Posts</h2>
+        <h2 className="text-3xl font-extrabold text-blue-400 text-shadow-lg mb-20">
+          LinkedIn Posts
+        </h2>
       </div>
 
       {/* Posts Grid */}
@@ -81,13 +92,17 @@ const LinkedInPosts = () => {
                   <h2 className="text-xl font-semibold">{post.name}</h2>
                   {/* Show that it's reposted by the retrieved company name */}
                   {company && post.name !== company.name && (
-                    <p className="text-sm text-gray-500">Reposted by {company.name}</p>
+                    <p className="text-sm text-gray-500">
+                      Reposted by {company.name}
+                    </p>
                   )}
                 </div>
               </div>
 
               {/* Post Content */}
-              <p className="text-gray-700 text-left mb-4 line-clamp-5">{post.content}</p>
+              <p className="text-gray-700 text-left mb-4 line-clamp-5">
+                {post.content}
+              </p>
 
               {/* Post Footer */}
               <div className="flex justify-between items-center">

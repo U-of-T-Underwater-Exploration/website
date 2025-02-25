@@ -1,18 +1,19 @@
 import { useState, useEffect } from "react";
 import TeamMember from "./TeamMember";
 import config from "../../config";
+import Loader from "../Loader";
 
 function OurTeam() {
   const [teamMembers, setTeamMembers] = useState([]);
-  const [loading, setLoading] = useState(true);  // To track the loading state
-  const [error, setError] = useState(false);    // To track any error
+  const [loading, setLoading] = useState(true); // To track the loading state
+  const [error, setError] = useState(false); // To track any error
 
   useEffect(() => {
     const fetchMembers = async () => {
       try {
         const response = await fetch(config.API_URL + "/our_team");
         if (!response.ok) {
-          throw new Error('Failed to fetch team members');
+          throw new Error("Failed to fetch team members");
         }
         const data = await response.json();
         setTeamMembers(data);
@@ -34,9 +35,7 @@ function OurTeam() {
       </h2>
 
       {/* Loading indicator */}
-      {loading && !error && (
-        <div className="text-xl text-gray-500">Loading...</div>
-      )}
+      {loading && !error && <Loader />}
 
       {/* Error message */}
       {error && (
@@ -48,7 +47,10 @@ function OurTeam() {
         {teamMembers.length === 0 && !loading && !error ? (
           <>
             {[...Array(4)].map((_, i) => (
-              <div key={i} className="p-4 m-4 border border-gray-300 rounded-lg w-64 h-80 flex flex-col items-center justify-center">
+              <div
+                key={i}
+                className="p-4 m-4 border border-gray-300 rounded-lg w-64 h-80 flex flex-col items-center justify-center"
+              >
                 <div className="w-32 h-32 bg-gray-300 rounded-full mb-4"></div>
                 <div className="w-32 h-6 bg-gray-300 mb-2"></div>
                 <div className="w-32 h-6 bg-gray-300"></div>
