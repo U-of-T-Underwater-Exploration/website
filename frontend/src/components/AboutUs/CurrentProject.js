@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import exampleImg from "../../assets/currentproject.webp";
-import exampleImg2 from "../../assets/currentproject2.webp";
+import exampleImg2 from "../../assets/currentproject.webp";
 
 import { IoIosArrowForward } from "react-icons/io";
 

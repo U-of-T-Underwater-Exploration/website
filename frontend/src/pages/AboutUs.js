@@ -1,4 +1,6 @@
 import React from "react";
+import { Helmet } from "react-helmet";
+
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Divisions from "../components/Divisions";
@@ -13,6 +15,9 @@ const AboutUs = () => (
     style={{ background: "#111827" }}
     className="relative min-h-screen overflow-hidden bg-gray-900"
   >
+    <Helmet>
+      <title>UTUX - About Us</title>
+    </Helmet>
     <Navbar />
     <Executives />
     <OurTeam />

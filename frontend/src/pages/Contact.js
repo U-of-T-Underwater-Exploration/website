@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { Helmet } from "react-helmet";
+
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import config from "../config";
@@ -59,6 +61,9 @@ const Contact = () => {
 
   return (
     <div className="relative min-h-screen flex flex-col bg-[#111827]">
+      <Helmet>
+        <title>UTUX - Contact</title>
+      </Helmet>
       {/* Include the existing Header */}
       <Navbar />
 

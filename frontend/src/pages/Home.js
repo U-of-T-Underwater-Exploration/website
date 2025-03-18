@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { Helmet } from "react-helmet";
+
 import Footer from "../components/Footer";
 import Hero from "../components/Home/Hero";
 import Partners from "../components/Home/Partners";
@@ -59,6 +61,9 @@ const Home = () => {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-gray-900">
+      <Helmet>
+        <title>UTUX - Home</title>
+      </Helmet>
       {/* Header */}
       <Navbar />
 
