@@ -7,6 +7,7 @@ function OurSponsors() {
 
   useEffect(() => {
     fetchSponsors();
+    //eslint-disable-next-line
   }, []);
 
   const sponsorsByRank = sponsors?.reduce((acc, sponsor) => {

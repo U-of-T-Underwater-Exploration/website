@@ -8,6 +8,7 @@ function Executives() {
 
   useEffect(() => {
     fetchExecutives();
+    //eslint-disable-next-line
   }, []);
 
   return (

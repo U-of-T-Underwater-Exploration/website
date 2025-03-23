@@ -10,6 +10,7 @@ const Partners = () => {
   // Fetch partner data from the API
   useEffect(() => {
     fetchSponsors();
+    //eslint-disable-next-line
   }, []);
 
   const sectionStyle = {

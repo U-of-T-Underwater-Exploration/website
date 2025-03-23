@@ -8,6 +8,7 @@ function OurTeam() {
 
   useEffect(() => {
     fetchTeamMembers();
+    //eslint-disable-next-line
   }, []);
 
   return (

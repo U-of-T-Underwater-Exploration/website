@@ -10,6 +10,7 @@ const LinkedInPosts = () => {
   useEffect(() => {
     fetchCompany();
     fetchLinkedInPosts();
+    //eslint-disable-next-line
   }, []);
 
   const getCompanyPfp = (name) => {
