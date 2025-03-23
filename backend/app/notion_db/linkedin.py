@@ -1,5 +1,5 @@
 from notion_client import Client
-from app.secrets import API_KEY, LINKEDIN_POST_DATABASE_ID, LINKEDIN_COMPANY_DATABASE_ID
+from app.secrets_ import API_KEY, LINKEDIN_POST_DATABASE_ID, LINKEDIN_COMPANY_DATABASE_ID
 from app.models import LinkedInPost, LinkedInCompany
 
 

@@ -31,6 +31,22 @@ function CurrentProject() {
       </h2>
 
       <div className="container mx-auto flex flex-wrap items-center justify-between px-4">
+        {/* Text Section */}
+        <div className="w-full md:w-1/2 text-center md:text-left">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-200">
+            Autonomous Data Collection at Gull Lake
+          </h2>
+          <p className="mt-4 text-gray-300">
+            The Civil and Mineral Engineering department runs an educational
+            camp near Gull Lake, 100 km from Toronto, for 2nd and 3rd-year Civil
+            Engineering students. Over four days, they collect and analyze water
+            samples. Some data require a submersible, so UTUX is developing an
+            autonomous underwater vehicle to assist. It will measure oxygen
+            levels, water pressure, current flow, and temperature while
+            collecting sediment and water samples.
+          </p>
+        </div>
+
         <div className="w-full md:w-1/2 flex justify-center items-center mb-8 md:mb-0 relative">
           <div
             onClick={() => scrollImg(false)}
@@ -49,22 +65,6 @@ function CurrentProject() {
           >
             <IoIosArrowForward />
           </div>
-        </div>
-
-        {/* Text Section */}
-        <div className="w-full md:w-1/2 text-center md:text-right">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-200">
-            Autonomous Data Collection at Gull Lake
-          </h2>
-          <p className="mt-4 text-gray-300">
-            The Civil and Mineral Engineering department runs an educational
-            camp near Gull Lake, 100 km from Toronto, for 2nd and 3rd-year Civil
-            Engineering students. Over four days, they collect and analyze water
-            samples. Some data require a submersible, so UTUX is developing an
-            autonomous underwater vehicle to assist. It will measure oxygen
-            levels, water pressure, current flow, and temperature while
-            collecting sediment and water samples.
-          </p>
         </div>
       </div>
     </section>

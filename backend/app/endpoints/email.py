@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from app.models import Email
-from app.secrets import GMAIL_EMAIL, GMAIL_APP_PASSWORD
+from app.secrets_ import GMAIL_EMAIL, GMAIL_APP_PASSWORD
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart

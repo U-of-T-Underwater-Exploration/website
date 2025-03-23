@@ -10,27 +10,19 @@
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: rgb(0, 0, 0) !important; /* Semi-transparent track color */
+  background: #424242; /* Hides the track */
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    to bottom,
-    rgba(37, 99, 235),
-    rgba(6, 20, 66)
-  ) !important; /* Semi-transparent thumb gradient */
-  border-radius: 12px !important; /* More rounded corners */
+  background: #686868;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7b7b7b;
 }
 
 /* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(
-    to bottom,
-    rgba(37, 99, 235),
-    rgb(8, 36, 97)
-  ) !important; /* Hover gradient */
-}
 
 @keyframes animloader {
   0% {

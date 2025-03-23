@@ -1,33 +1,15 @@
-import React, { useState, useEffect } from "react";
-import config from "../../config";
+import React, { useEffect, useContext } from "react";
 import Loader from "../Loader";
+import GeneralContext from "../../context/GeneralContext";
 
 function OurSponsors() {
-  const [sponsors, setSponsors] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  const fetchSponsors = async () => {
-    try {
-      const response = await fetch(config.API_URL + "/sponsors");
-      if (!response.ok) {
-        throw new Error("Failed to fetch sponsors");
-      }
-      const data = await response.json();
-      setSponsors(data);
-      setLoading(false);
-    } catch (error) {
-      console.error("Error fetching sponsor data:", error);
-      setError(true);
-      setLoading(false);
-    }
-  };
+  const { fetchSponsors, sponsors } = useContext(GeneralContext);
 
   useEffect(() => {
     fetchSponsors();
   }, []);
 
-  const sponsorsByRank = sponsors.reduce((acc, sponsor) => {
+  const sponsorsByRank = sponsors?.reduce((acc, sponsor) => {
     if (!acc[sponsor.rank]) {
       acc[sponsor.rank] = [];
     }
@@ -41,27 +23,18 @@ function OurSponsors() {
         Our Sponsors
       </h2>
       <p className="text-gray-300">
-        Our student club designs automated submarines, but innovation requires
-        resources. Sponsors provide funding, materials, and expertise, enabling
-        us to build, test, and compete. In return, they gain brand exposure and
-        support future engineers. With sponsorship, we push the limits of
-        autonomous marine technology.
+        We are thankful to our sponsors for their generous support and helping
+        us navigate our underwater exploration journey!
       </p>
 
-      {loading ? (
-        <Loader className={"mt-6"} />
-      ) : error ? (
-        <div className="text-md text-red-500 mt-6">
-          There was an error loading the sponsors.
-        </div>
-      ) : (
+      {sponsors.length ? (
         <div>
           {/* Gold Sponsors */}
           <div className="m-20">
-            <h3 className="text-3xl font-bold text-shadow-lg mb-5">
+            <h3 className="text-3xl font-bold text-shadow-lg mb-5 min-w-[300px]">
               Gold Sponsors
             </h3>
-            <div className="flex items-center justify-center flex-wrap bg-[#fff6d5] p-3">
+            <div className="flex items-center justify-center flex-wrap bg-[#fff6d5] p-3 rounded-xl min-w-full">
               {sponsorsByRank["Gold"]?.map((sponsor) => (
                 <div key={sponsor.name} className="m-5 text-center">
                   <a
@@ -81,10 +54,10 @@ function OurSponsors() {
           </div>
           {/* Silver Sponsors */}
           <div className="m-20">
-            <h3 className="text-3xl font-bold text-shadow-lg mb-5">
+            <h3 className="text-3xl font-bold text-shadow-lg mb-5 min-w-[300px]">
               Silver Sponsors
             </h3>
-            <div className="flex items-center justify-center flex-wrap bg-[#f1f1f1] p-3">
+            <div className="flex items-center justify-center flex-wrap bg-[#f1f1f1] p-3 rounded-xl min-w-full">
               {sponsorsByRank["Silver"]?.map((sponsor) => (
                 <div key={sponsor.name} className="m-5 text-center">
                   <a
@@ -104,10 +77,10 @@ function OurSponsors() {
           </div>
           {/* Bronze Sponsors */}
           <div className="m-20">
-            <h3 className="text-3xl font-bold text-shadow-lg mb-5">
+            <h3 className="text-3xl font-bold text-shadow-lg mb-5 min-w-[300px]">
               Bronze Sponsors
             </h3>
-            <div className="flex items-center justify-center flex-wrap bg-[#efd7ac] p-3">
+            <div className="flex items-center justify-center flex-wrap bg-[#efd7ac] p-3 rounded-xl min-w-full">
               {sponsorsByRank["Bronze"]?.map((sponsor) => (
                 <div key={sponsor.name} className="m-5 text-center">
                   <a
@@ -126,6 +99,8 @@ function OurSponsors() {
             </div>
           </div>
         </div>
+      ) : (
+        <Loader className={"mt-6"} />
       )}
     </section>
   );

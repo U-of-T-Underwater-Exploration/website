@@ -1,5 +1,5 @@
 from notion_client import Client
-from app.secrets import API_KEY, OUR_TEAM_DATABASE_ID
+from app.secrets_ import API_KEY, OUR_TEAM_DATABASE_ID
 from app.models import TeamMember
 
 class OurTeamDatabase:

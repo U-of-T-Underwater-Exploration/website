@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const DepthGauge = ({ depth, size = 120 }) => {
   const gaugeColor = "#42A5F5";
@@ -8,10 +8,10 @@ const DepthGauge = ({ depth, size = 120 }) => {
   const ticks = [];
   for (let i = 0; i <= 1000; i += 250) {
     const tickAngle = (i / 1000) * 180 - 90;
-    const x1 = size / 2 + (size * 0.375) * Math.cos((tickAngle * Math.PI) / 180);
-    const y1 = size / 2 + (size * 0.375) * Math.sin((tickAngle * Math.PI) / 180);
-    const x2 = size / 2 + (size * 0.4167) * Math.cos((tickAngle * Math.PI) / 180);
-    const y2 = size / 2 + (size * 0.4167) * Math.sin((tickAngle * Math.PI) / 180);
+    const x1 = size / 2 + size * 0.375 * Math.cos((tickAngle * Math.PI) / 180);
+    const y1 = size / 2 + size * 0.375 * Math.sin((tickAngle * Math.PI) / 180);
+    const x2 = size / 2 + size * 0.4167 * Math.cos((tickAngle * Math.PI) / 180);
+    const y2 = size / 2 + size * 0.4167 * Math.sin((tickAngle * Math.PI) / 180);
 
     ticks.push(
       <line
@@ -31,7 +31,7 @@ const DepthGauge = ({ depth, size = 120 }) => {
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
-      style={{ background: backgroundColor, borderRadius: '50%' }}
+      style={{ background: backgroundColor, borderRadius: "50%" }}
     >
       {/* Gauge Circle */}
       <circle
@@ -42,12 +42,10 @@ const DepthGauge = ({ depth, size = 120 }) => {
         strokeWidth={size * 0.0333}
         fill="none"
       />
-      
+
       {/* Ticks */}
-      <g>
-        {ticks}
-      </g>
-      
+      <g>{ticks}</g>
+
       {/* Digital Display (Centered) */}
       <text
         x={size / 2}

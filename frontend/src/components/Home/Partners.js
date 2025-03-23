@@ -1,37 +1,15 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useContext } from "react";
 import uoftLogo from "../../assets/uoft.png"; // Import the uoft.png logo
-import config from "../../config";
+import GeneralContext from "../../context/GeneralContext";
+import Loader from "../Loader";
 
 // Partner Section Component
 const Partners = () => {
-  // State to store partner data
-  const [partners, setPartners] = useState([
-    { name: "University of Toronto", logo_url: uoftLogo }, // Preload U of T logo
-  ]);
+  const { fetchSponsors, sponsors } = useContext(GeneralContext);
 
   // Fetch partner data from the API
   useEffect(() => {
-    const fetchPartners = async () => {
-      try {
-        const response = await fetch(config.API_URL + "/sponsors");
-        const data = await response.json();
-
-        // Adding uoft.png to the list manually
-        const updatedPartners = [
-          ...data,
-          { name: "University of Toronto", logo_url: uoftLogo },
-        ];
-
-        // Duplicating each partner to appear twice
-        const partnersWithDuplicates = [...updatedPartners, ...updatedPartners];
-
-        setPartners(partnersWithDuplicates); // Update with fetched data
-      } catch (error) {
-        console.error("Error fetching partner data:", error);
-      }
-    };
-
-    fetchPartners();
+    fetchSponsors();
   }, []);
 
   const sectionStyle = {
@@ -67,7 +45,7 @@ const Partners = () => {
     maxWidth: "110px",
     objectFit: "contain",
     filter: "invert(1) brightness(1000%) grayscale(1)",
-    margin: "0px 100px",
+    margin: "0px 200px",
   };
 
   return (
@@ -93,21 +71,25 @@ const Partners = () => {
 
       {/* Partner Logos */}
       <div style={{ ...logoContainerStyle, position: "relative", zIndex: 10 }}>
-        {partners.map((partner, index) => (
-          <div key={index} style={logoWrapperStyle}>
-            <img
-              src={partner.logo_url}
-              alt={partner.name}
-              style={{
-                ...logoStyle,
-                filter:
-                  partner.logo_url === uoftLogo
-                    ? "none"
-                    : "invert(1) brightness(1000%) grayscale(1)",
-              }}
-            />
-          </div>
-        ))}
+        {sponsors?.length ? (
+          [...sponsors, ...sponsors]?.map((partner, index) => (
+            <div key={index} style={logoWrapperStyle}>
+              <img
+                src={partner.logo_url}
+                alt={partner.name}
+                style={{
+                  ...logoStyle,
+                  filter:
+                    partner.logo_url === uoftLogo
+                      ? "grayscale(1)"
+                      : "invert(1) brightness(1000%) grayscale(1)",
+                }}
+              />
+            </div>
+          ))
+        ) : (
+          <Loader />
+        )}
       </div>
 
       {/* Animation Styles */}
@@ -116,14 +98,9 @@ const Partners = () => {
           0% {
             transform: translateX(0);
           }
-          100% {
-            transform: translateX(-50%);
+          50% {
+            transform: translateX(-20%);
           }
-        }
-
-        /* Pause the scrolling animation on hover */
-        section:hover div {
-          animation-play-state: paused;
         }
       `}</style>
     </section>

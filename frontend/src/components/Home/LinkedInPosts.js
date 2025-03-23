@@ -1,57 +1,20 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useContext } from "react";
 import { FaLinkedin } from "react-icons/fa";
-import axios from "axios";
-import config from "../../config";
 import Loader from "../Loader";
+import GeneralContext from "../../context/GeneralContext";
 
 const LinkedInPosts = () => {
-  const [posts, setPosts] = useState([]);
-  const [company, setCompany] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { fetchCompany, fetchLinkedInPosts, company, linkedInPosts } =
+    useContext(GeneralContext);
 
   useEffect(() => {
-    const fetchPostsAndCompany = async () => {
-      try {
-        // Fetch posts
-        const postsResponse = await axios.get(
-          config.API_URL + "/linkedin/linkedin_posts"
-        );
-        setPosts(postsResponse.data);
-
-        // Fetch company
-        const companyResponse = await axios.get(
-          config.API_URL + "/linkedin/linkedin_company"
-        );
-        setCompany(companyResponse.data);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPostsAndCompany();
+    fetchCompany();
+    fetchLinkedInPosts();
   }, []);
 
   const getCompanyPfp = (name) => {
     return company && company.name === name ? company.pfp : null;
   };
-
-  if (loading) {
-    return (
-      <section className="relative py-40 text-white transition-all">
-        <div className="absolute inset-0 w-full h-full bg-gray-900 z-0"></div>
-        <div className="relative z-10 max-w-6xl mx-auto text-center">
-          <h2 className="text-4xl font-extrabold text-blue-400 text-shadow-lg mb-20">
-            LinkedIn Posts
-          </h2>
-          <div className="flex items-center justify-center">
-            <Loader />
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section className="relative py-10 text-white transition-all">
@@ -67,13 +30,11 @@ const LinkedInPosts = () => {
 
       {/* Posts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto relative z-10">
-        {posts.length === 0 ? (
-          <p className="text-gray-400">No posts available.</p>
-        ) : (
-          posts.map((post, index) => (
+        {linkedInPosts?.length ? (
+          linkedInPosts?.map((post, index) => (
             <div
               key={index}
-              className="p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow bg-blue-100 text-gray-900 border border-gray-200"
+              className="p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow bg-blue-100 text-gray-900 border border-gray-200 animate-fadeIn"
             >
               {/* LinkedIn Icon and Name */}
               <div className="flex items-center mb-4">
@@ -120,6 +81,8 @@ const LinkedInPosts = () => {
               </div>
             </div>
           ))
+        ) : (
+          <Loader style={{ margin: "auto" }} />
         )}
       </div>
     </section>
