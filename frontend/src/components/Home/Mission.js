@@ -13,10 +13,14 @@ const Mission = () => (
           Our Mission
         </h2>
         <p className="mt-4 text-gray-200">
-          Lorem Ipsum is simply dummy text of the printing and typesetting
-          industry. Lorem Ipsum has been the industry's standard dummy text ever
-          since the 1500s, when an unknown printer took a galley of type and
-          scrambled it to make a type specimen book.
+          UTUX is a University of Toronto design team dedicated to advancing
+          underwater exploration through unmanned underwater vehicles (UUVs).
+          Our mission is to innovate, research, and provide hands-on engineering
+          experience while contributing to environmental discovery. From our
+          Gull Lake project to future goals like autonomous UUVs and deep-water
+          exploration, we push the boundaries of technology. With over 200
+          passionate members, we strive to redefine underwater research through
+          collaboration, innovation, and technical excellence.
         </p>
       </div>
 
