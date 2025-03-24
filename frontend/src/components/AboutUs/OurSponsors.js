@@ -1,4 +1,6 @@
 import React, { useEffect, useContext } from "react";
+import { LazyLoadImage } from "react-lazy-load-image-component";
+
 import Loader from "../Loader";
 import GeneralContext from "../../context/GeneralContext";
 
@@ -28,7 +30,7 @@ function OurSponsors() {
         us navigate our underwater exploration journey!
       </p>
 
-      {sponsors.length ? (
+      {sponsors?.length ? (
         <div>
           {/* Gold Sponsors */}
           <div className="m-20">
@@ -43,7 +45,8 @@ function OurSponsors() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img
+                    <LazyLoadImage
+                      effect="opacity"
                       className="w-[200px]"
                       src={sponsor.logo_url}
                       alt={sponsor.name}
@@ -66,7 +69,8 @@ function OurSponsors() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img
+                    <LazyLoadImage
+                      effect="opacity"
                       className="w-[200px]"
                       src={sponsor.logo_url}
                       alt={sponsor.name}
@@ -89,7 +93,8 @@ function OurSponsors() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img
+                    <LazyLoadImage
+                      effect="opacity"
                       className="w-[200px]"
                       src={sponsor.logo_url}
                       alt={sponsor.name}

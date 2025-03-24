@@ -30,14 +30,13 @@ const LinkedInPosts = () => {
       </div>
 
       {/* Posts Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto relative z-10">
-        {linkedInPosts?.length ? (
-          linkedInPosts?.map((post, index) => (
+      {linkedInPosts?.length ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto relative z-10">
+          {linkedInPosts?.map((post, index) => (
             <div
               key={index}
               className="p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow bg-blue-100 text-gray-900 border border-gray-200 animate-fadeIn"
             >
-              {/* LinkedIn Icon and Name */}
               <div className="flex items-center mb-4">
                 <div className="w-14 h-14 flex items-center justify-center bg-blue-500 rounded-full overflow-hidden">
                   {getCompanyPfp(post.name) ? (
@@ -81,11 +80,11 @@ const LinkedInPosts = () => {
                 </p>
               </div>
             </div>
-          ))
-        ) : (
-          <Loader style={{ margin: "auto" }} />
-        )}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <Loader style={{ margin: "auto" }} />
+      )}
     </section>
   );
 };

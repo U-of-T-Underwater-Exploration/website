@@ -1,4 +1,6 @@
 import React from "react";
+import { LazyLoadImage } from "react-lazy-load-image-component";
+
 import { FaUser } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
@@ -8,7 +10,13 @@ function TeamMember({ name, role, imageLink, linkedIn }) {
       <div className="h-[300px] w-[230px] bg-[#1a253d] relative rounded-xl animate-fadeIn shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl hover:-translate-y-1 transition-all m-3 border border-[#182238]">
         <div className="w-full h-full">
           {imageLink ? (
-            <img className="w-full" alt={name} src={imageLink} />
+            <LazyLoadImage
+              effect="opacity"
+              className="w-full"
+              alt={name}
+              src={imageLink}
+              visibleByDefault={true}
+            />
           ) : (
             <div className="flex items-center justify-center w-full h-[200px]">
               <FaUser className="text-5xl text-gray-500" />

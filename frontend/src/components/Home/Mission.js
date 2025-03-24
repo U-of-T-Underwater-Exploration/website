@@ -1,4 +1,7 @@
 import React from "react";
+import { LazyLoadImage } from "react-lazy-load-image-component";
+
+import ourMissionImg from "../../assets/ourmission.webp";
 
 const Mission = () => (
   <section className="relative py-20 my-20 bg-gray-900">
@@ -19,12 +22,14 @@ const Mission = () => (
 
       {/* Image Section */}
       <div className="w-full max-w-[400px] flex justify-center items-center">
-        <div
+        <LazyLoadImage
+          effect="opacity"
           style={{ borderColor: "#1a202c" }}
-          className="h-full w-full min-h-[250px] border-4 border-sky-500 text-white font-bold flex items-center justify-center rounded-md"
-        >
-          STOCK IMAGE
-        </div>
+          className="h-full w-full min-h-[250px] rounded-md"
+          src={ourMissionImg}
+          visibleByDefault={true}
+          alt="Our Mission"
+        ></LazyLoadImage>
       </div>
     </div>
   </section>

@@ -1,7 +1,10 @@
 import React, { useEffect, useContext } from "react";
-import uoftLogo from "../../assets/uoft.png"; // Import the uoft.png logo
+import { LazyLoadImage } from "react-lazy-load-image-component";
+
 import GeneralContext from "../../context/GeneralContext";
 import Loader from "../Loader";
+
+import uoftLogo from "../../assets/uoft.png"; // Import the uoft.png logo
 
 // Partner Section Component
 const Partners = () => {
@@ -71,23 +74,28 @@ const Partners = () => {
       </div>
 
       {/* Partner Logos */}
-      <div style={{ ...logoContainerStyle, position: "relative", zIndex: 10 }}>
+      <div className="flex justify-center items-center h-[130px]">
         {sponsors?.length ? (
-          [...sponsors, ...sponsors]?.map((partner, index) => (
-            <div key={index} style={logoWrapperStyle}>
-              <img
-                src={partner.logo_url}
-                alt={partner.name}
-                style={{
-                  ...logoStyle,
-                  filter:
-                    partner.logo_url === uoftLogo
-                      ? "grayscale(1)"
-                      : "invert(1) brightness(1000%) grayscale(1)",
-                }}
-              />
-            </div>
-          ))
+          <div
+            style={{ ...logoContainerStyle, position: "relative", zIndex: 10 }}
+          >
+            {[...sponsors, ...sponsors]?.map((partner, index) => (
+              <div key={index} style={logoWrapperStyle}>
+                <LazyLoadImage
+                  src={partner.logo_url}
+                  alt={partner.name}
+                  effect="opacity"
+                  style={{
+                    ...logoStyle,
+                    filter:
+                      partner.logo_url === uoftLogo
+                        ? "grayscale(1)"
+                        : "invert(1) brightness(1000%) grayscale(1)",
+                  }}
+                />
+              </div>
+            ))}
+          </div>
         ) : (
           <Loader />
         )}

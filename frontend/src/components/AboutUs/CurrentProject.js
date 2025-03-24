@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { LazyLoadImage } from "react-lazy-load-image-component";
 
 import exampleImg from "../../assets/currentproject.webp";
 import exampleImg2 from "../../assets/currentproject.webp";
@@ -54,9 +55,10 @@ function CurrentProject() {
           >
             <IoIosArrowForward />
           </div>
-          <img
+          <LazyLoadImage
             className="w-full h-full max-w-[500px] rounded-lg select-none"
             src={currentImg}
+            effect="opacity"
             alt="Curent Project"
           />
           <div
