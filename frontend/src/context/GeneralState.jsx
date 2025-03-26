@@ -61,23 +61,6 @@ const GeneralState = (props) => {
       payload: data,
     });
   };
-
-  const fetchExecutives = async () => {
-    if (state?.executives?.length) return;
-
-    const response = await fetch(config.API_URL + "/executives");
-
-    if (!response.ok) {
-      throw new Error("Failed to fetch team members");
-    }
-
-    const data = await response.json();
-
-    dispatch({
-      type: "SET_EXECUTIVES",
-      payload: data,
-    });
-  };
   const fetchSponsors = async () => {
     if (state?.sponsors?.length) return;
 
@@ -102,7 +85,6 @@ const GeneralState = (props) => {
         ...state,
         fetchCompany,
         fetchLinkedInPosts,
-        fetchExecutives,
         fetchTeamMembers,
         fetchSponsors,
       }}

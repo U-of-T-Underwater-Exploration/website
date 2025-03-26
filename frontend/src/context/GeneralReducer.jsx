@@ -18,12 +18,6 @@ const GeneralReducer = (state, action) => {
         teamMembers: action.payload,
       };
 
-    case "SET_EXECUTIVES":
-      return {
-        ...state,
-        executives: action.payload,
-      };
-
     case "SET_SPONSORS":
       return {
         ...state,
