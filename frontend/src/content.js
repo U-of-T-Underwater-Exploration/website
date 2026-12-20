@@ -22,6 +22,7 @@ import james from "./assets/team/james-jiang.webp";
 import tawfiq from "./assets/team/tawfiq-shnoudeh.webp";
 import boya from "./assets/team/boya-zhang.webp";
 import curtis from "./assets/team/curtis-ho.webp";
+import kevin from "./assets/team/kevin-zhu.webp";
 
 import totaleto from "./assets/sponsors/totaleto.png";
 import rlx from "./assets/sponsors/rlx.png";
@@ -243,7 +244,7 @@ export const team = [
     people: [
       { name: "Kanaan Jabi", role: "Executive Director", photo: kanaan, linkedin: "https://www.linkedin.com/in/kanaan-jabi/" },
       { name: "Angelique Liao", role: "Technical Director", photo: angelique, linkedin: "https://www.linkedin.com/in/yuying-angelique-liao/" },
-      { name: "Kevin Zhu", role: "Business Development Director", photo: null, linkedin: "https://www.linkedin.com/in/kevin-zhu-339437285/" },
+      { name: "Kevin Zhu", role: "Business Development Director", photo: kevin, linkedin: "https://www.linkedin.com/in/kevin-zhu-339437285/" },
       { name: "Sehreen Basara", role: "Finance Director", photo: sehreen, linkedin: "https://www.linkedin.com/in/sehreen-basara/" },
     ],
   },
