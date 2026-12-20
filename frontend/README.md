@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# UTUX website — frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React (Create React App) + Tailwind.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+```bash
+npm install
+npm start        # http://localhost:3000
+```
 
-### `npm start`
+The site works without the backend: if the API is unreachable, sponsors fall back to the
+logos in `src/assets/sponsors`, team leads show placeholders, and the social sections show
+"follow us" links instead of posts.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Where to edit things
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| What | Where |
+| --- | --- |
+| All page copy (headlines, paragraphs, divisions, goals, sponsorship tiers) | `src/content.js` |
+| Current Gull Lake phase | `gullLake.currentPhase` in `src/content.js` |
+| Photos | `src/assets/photos/`, then reference them in `src/content.js` |
+| Missing photos | any `image: null` in `src/content.js` shows a "Photo coming soon" placeholder |
+| Backend URL, Instagram feed, social links, email | `src/config.js` |
+| Colours and fonts | `tailwind.config.js` |
+| Newsletter issues | `newsletters` in `src/content.js`, PDFs in `public/newsletters/` |
 
-### `npm test`
+## Instagram feed
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Instagram's API requires a Meta developer app, so the site reads the feed through
+[Behold](https://behold.so) (free tier):
 
-### `npm run build`
+1. Sign up, connect the @utuxuoft account and create a **JSON** feed.
+2. Paste the feed ID into `INSTAGRAM_BEHOLD_FEED_ID` in `src/config.js`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The latest six posts then appear on the home page in the site's own design.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## LinkedIn feed
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+LinkedIn posts come from the backend (`/linkedin/linkedin_posts`), which syncs them into Notion.
 
-### `npm run eject`
+## Publishing a new newsletter
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Export the newsletter as a PDF and keep it under about 10 MB (in Canva: Download → PDF Standard,
+   or compress it with a free tool such as Adobe's online compressor). The Fall 2026 issue was
+   80 MB straight from the editor and 1.8 MB after compressing, with no visible difference.
+2. Put the file in `public/newsletters/`, for example `utux-newsletter-winter-2027.pdf`.
+3. Optional: save an image of page 1 into `src/assets/photos/` and import it at the top of
+   `src/content.js` to use as the cover on the home page.
+4. Add an entry at the **top** of the `newsletters` list in `src/content.js`:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   ```js
+   {
+     id: "winter-2027",
+     title: "Winter 2027",
+     file: "/newsletters/utux-newsletter-winter-2027.pdf",
+     cover: newsletterWinter2027, // or null
+     summary: "One line on what's inside.",
+   },
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The newest issue appears on `/newsletter` and on the home page; older issues are listed underneath.

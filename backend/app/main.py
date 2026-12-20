@@ -33,6 +33,7 @@ def read_root():
 origins = [
     "http://localhost:3000",  # React app running locally
     "http://127.0.0.1:3000", # In case of using 127.0.0.1
+    "http://localhost:3001",  # CRA falls back to 3001 when 3000 is busy
 ]
 
 # Add CORS middleware

@@ -1,83 +1,76 @@
-import { useReducer } from "react";
+import { useReducer, useRef } from "react";
 import GeneralContext from "./GeneralContext";
 import GeneralReducer from "./GeneralReducer";
-import uoftLogo from "../assets/uoft.png";
 import config from "../config";
+import { fallbackSponsors, universityPartner } from "../content";
+
+// Each resource is { status: "idle" | "loading" | "ready" | "error", data }
+const initial = {
+  company: { status: "idle", data: null },
+  linkedInPosts: { status: "idle", data: [] },
+  teamMembers: { status: "idle", data: [] },
+  sponsors: { status: "idle", data: [] },
+  instagram: { status: "idle", data: [] },
+};
+
+const getJson = async (url) => {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${res.status} ${url}`);
+  return res.json();
+};
 
 const GeneralState = (props) => {
-  const [state, dispatch] = useReducer(GeneralReducer, {
-    company: null,
-    linkedInPosts: null,
-    teamMembers: null,
-    executives: null,
-    sponsors: null,
-  });
+  const [state, dispatch] = useReducer(GeneralReducer, initial);
+  const started = useRef({});
 
-  const fetchCompany = async () => {
-    if (state?.company) return;
-
-    const response = await fetch(config.API_URL + "/linkedin/linkedin_company");
-
-    if (!response.ok) {
-      throw new Error("Failed to fetch linked in company");
+  // Fetch once per session; failures are stored, never thrown, so the page keeps rendering.
+  const load = async (key, fn) => {
+    if (started.current[key]) return;
+    started.current[key] = true;
+    dispatch({ type: "LOADING", key });
+    try {
+      dispatch({ type: "READY", key, data: await fn() });
+    } catch (e) {
+      console.warn(`[UTUX] Could not load ${key}:`, e.message);
+      dispatch({ type: "ERROR", key });
     }
-
-    const data = await response.json();
-
-    dispatch({
-      type: "SET_LINKEDINCOMPANY",
-      payload: data,
-    });
   };
-  const fetchLinkedInPosts = async () => {
-    if (state?.linkedInPosts?.length) return;
 
-    const response = await fetch(config.API_URL + "/linkedin/linkedin_posts");
+  const fetchCompany = () =>
+    load("company", () => getJson(config.API_URL + "/linkedin/linkedin_company"));
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch linked in posts");
-    }
+  const fetchLinkedInPosts = () =>
+    load("linkedInPosts", () => getJson(config.API_URL + "/linkedin/linkedin_posts"));
 
-    const data = await response.json();
+  const fetchTeamMembers = () =>
+    load("teamMembers", () => getJson(config.API_URL + "/our_team"));
 
-    dispatch({
-      type: "SET_LINKEDINPOSTS",
-      payload: data,
+  const fetchSponsors = () =>
+    load("sponsors", async () => {
+      let list;
+      try {
+        list = await getJson(config.API_URL + "/sponsors");
+      } catch {
+        list = fallbackSponsors;
+      }
+      return [...list.filter((s) => s.rank !== "Partner"), universityPartner];
     });
-  };
-  const fetchTeamMembers = async () => {
-    if (state?.teamMembers?.length) return;
 
-    const response = await fetch(config.API_URL + "/our_team");
-
-    if (!response.ok) {
-      throw new Error("Failed to fetch team members");
-    }
-
-    const data = await response.json();
-
-    dispatch({
-      type: "SET_TEAMMEMBERS",
-      payload: data,
+  const fetchInstagram = () =>
+    load("instagram", async () => {
+      if (!config.INSTAGRAM_BEHOLD_FEED_ID) throw new Error("no Behold feed configured");
+      const json = await getJson(`https://feeds.behold.so/${config.INSTAGRAM_BEHOLD_FEED_ID}`);
+      const posts = Array.isArray(json) ? json : json.posts || [];
+      return posts.map((p) => ({
+        id: p.id,
+        url: p.permalink,
+        image:
+          p.sizes?.medium?.mediaUrl ||
+          (p.mediaType === "VIDEO" ? p.thumbnailUrl : p.mediaUrl),
+        caption: p.prunedCaption || p.caption || "",
+        isVideo: p.mediaType === "VIDEO",
+      }));
     });
-  };
-  const fetchSponsors = async () => {
-    if (state?.sponsors?.length) return;
-
-    const response = await fetch(config.API_URL + "/sponsors");
-
-    if (!response.ok) {
-      throw new Error("Failed to fetch sponsors");
-    }
-    const data = await response.json();
-
-    data.push({ name: "University of Toronto", logo_url: uoftLogo });
-
-    dispatch({
-      type: "SET_SPONSORS",
-      payload: data,
-    });
-  };
 
   return (
     <GeneralContext.Provider
@@ -87,6 +80,7 @@ const GeneralState = (props) => {
         fetchLinkedInPosts,
         fetchTeamMembers,
         fetchSponsors,
+        fetchInstagram,
       }}
     >
       {props.children}

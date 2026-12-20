@@ -1,29 +1,12 @@
 const GeneralReducer = (state, action) => {
+  const { key } = action;
   switch (action.type) {
-    case "SET_LINKEDINCOMPANY":
-      return {
-        ...state,
-        company: action.payload,
-      };
-
-    case "SET_LINKEDINPOSTS":
-      return {
-        ...state,
-        linkedInPosts: action.payload,
-      };
-
-    case "SET_TEAMMEMBERS":
-      return {
-        ...state,
-        teamMembers: action.payload,
-      };
-
-    case "SET_SPONSORS":
-      return {
-        ...state,
-        sponsors: action.payload,
-      };
-
+    case "LOADING":
+      return { ...state, [key]: { ...state[key], status: "loading" } };
+    case "READY":
+      return { ...state, [key]: { status: "ready", data: action.data } };
+    case "ERROR":
+      return { ...state, [key]: { ...state[key], status: "error" } };
     default:
       return state;
   }

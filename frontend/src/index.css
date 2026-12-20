@@ -1,28 +1,89 @@
-/* Tailwind CSS directives */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Universal scrollbar styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-abyss font-body text-[17px] leading-relaxed text-navy antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold;
+  }
+  :focus-visible {
+    outline: 3px solid #f5b841;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-10 lg:pl-28 lg:pr-12;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-5 py-3 font-display text-lg font-semibold tracking-wide transition-colors;
+  }
+  .btn-buoy {
+    @apply btn bg-buoy text-abyss hover:bg-[#ffcb5c];
+  }
+  .btn-ghost-light {
+    @apply btn border border-white/50 text-white hover:border-white hover:bg-white/10;
+  }
+  .btn-ghost-dark {
+    @apply btn border border-navy/40 text-navy hover:border-navy hover:bg-navy/5;
+  }
+  .link-under {
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 12px !important; /* Slightly bigger scrollbar width */
+  width: 10px;
 }
-
-/* Track */
 ::-webkit-scrollbar-track {
-  background: #424242; /* Hides the track */
+  background: #061726;
 }
-
-/* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #686868;
+  background: #2a4a63;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #7b7b7b;
+  background: #3a7ca5;
 }
 
-/* Handle on hover */
+/* Depth ruler tick pattern: a long tick every 50px, short ticks every 10px */
+.ruler-ticks {
+  background-image: linear-gradient(to bottom, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 22px 50px, 10px 10px;
+  background-repeat: repeat-y;
+  background-position: right top, right top;
+}
+
+/* Placeholder image hatch */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(159, 179, 194, 0.18) 0 2px,
+    transparent 2px 12px
+  );
+}
 
 @keyframes animloader {
   0% {
@@ -30,5 +91,29 @@
   }
   100% {
     height: 4px;
+  }
+}
+
+/* Print: used by "Save as PDF" on the sponsorship package */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sheet {
+    break-inside: auto;
+  }
+  .sheet li,
+  .sheet figure,
+  .sheet tr {
+    break-inside: avoid;
   }
 }
