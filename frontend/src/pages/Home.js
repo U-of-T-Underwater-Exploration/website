@@ -1,99 +1,56 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
+import config from "../config";
 
-import Footer from "../components/Footer";
-import Hero from "../components/Home/Hero";
-import Partners from "../components/Home/Partners";
-import Mission from "../components/Home/Mission";
+import Hero from "../components/home/Hero";
+import Intro from "../components/home/Intro";
+import GullLake from "../components/home/GullLake";
 import Divisions from "../components/Divisions";
-import LinkedInPosts from "../components/Home/LinkedInPosts";
-import DepthGauge from "../components/Home/DepthGauge";
-import Timeline from "../components/Home/Timeline";
-import Navbar from "../components/Navbar";
+import Descent from "../components/home/Descent";
+import SocialFeed from "../components/home/SocialFeed";
+import Events from "../components/home/Events";
+import NewsletterTeaser from "../components/home/NewsletterTeaser";
+import SponsorLogos from "../components/SponsorLogos";
 
-const Home = () => {
-  const [showScrollUp, setShowScrollUp] = useState(false);
-  const [depth, setDepth] = useState(0); // Represents the submarine's depth
-  const [gaugeSize, setGaugeSize] = useState(120); // Default gauge size
+const Home = () => (
+  <>
+    <Helmet>
+      <title>UTUX — University of Toronto Underwater Exploration</title>
+    </Helmet>
+    <Hero />
+    <Intro />
+    <GullLake />
+    <Divisions />
+    <Events />
+    <NewsletterTeaser />
+    <Descent />
+    <SocialFeed />
 
-  // Show or hide the scroll-up button and calculate depth
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const depthPercentage = scrollPosition / maxScroll; // Depth as a fraction
-      setDepth(Math.round(depthPercentage * 1000)); // Scale depth to 0-1000 meters
-      setShowScrollUp(scrollPosition > 200);
-    };
-
-    const handleResize = () => {
-      // Dynamically adjust the gauge size based on screen width
-      setGaugeSize(window.innerWidth < 768 ? 80 : 120);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("resize", handleResize);
-
-    // Set initial gauge size
-    handleResize();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  // Scroll to the top of the page
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  // Handle key press for accessibility (Enter or Space to activate)
-  const handleKeyPress = (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      scrollToTop();
-    }
-  };
-
-  return (
-    <div className="relative min-h-screen overflow-hidden bg-gray-900">
-      <Helmet>
-        <title>UTUX - Home</title>
-      </Helmet>
-      {/* Header */}
-      <Navbar />
-
-      {/* Sections */}
-      <Hero />
-      <Mission />
-      <Partners />
-      <Timeline />
-      <Divisions />
-      <LinkedInPosts />
-
-      {/* Footer */}
-      <Footer />
-
-      {/* Submarine Depth Gauge Scroll Button */}
-      {showScrollUp && (
-        <div
-          onClick={scrollToTop}
-          onKeyPress={handleKeyPress}
-          role="button"
-          tabIndex="0"
-          className="scroll-up-button fixed bottom-8 right-8 flex items-center justify-center rounded-full shadow-lg z-50 cursor-pointer"
-          aria-label="Scroll to top"
-        >
-          {/* Depth Gauge */}
-          <DepthGauge depth={depth} size={gaugeSize} />
+    <section className="border-t border-white/10 bg-abyss py-16 text-white md:py-20">
+      <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+        <div>
+          <h2 className="text-d-3">Supported by</h2>
+          <div className="mt-8">
+            <SponsorLogos />
+          </div>
         </div>
-      )}
-    </div>
-  );
-};
+        <div className="lg:text-right">
+          <p className="max-w-[34ch] text-white/75 lg:ml-auto">
+            Sponsors fund the materials and software that get our vehicles in the water.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3 lg:justify-end">
+            <a href={`mailto:${config.EMAIL}?subject=Sponsoring%20UTUX`} className="btn-buoy">
+              Email us about sponsoring
+            </a>
+            <Link to="/sponsor" className="btn-ghost-light">
+              Sponsorship tiers
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  </>
+);
 
 export default Home;

@@ -1,40 +1,50 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { hero, photos } from "../../content";
 
 const Hero = () => (
-  <section className="relative min-h-screen flex items-center justify-center">
-    {/* Background Video */}
-    <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
-      <video
-        id="background-video"
-        className="w-full h-full object-cover pointer-events-none blur-md"
-        src="/HeroVideo.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        style={{ transform: "scale(3.18)" }}
-        title="UTUX Hero Background Video"
-      />
+  <section className="relative overflow-hidden bg-abyss text-white">
+    <img
+      src={photos.underwater}
+      alt=""
+      aria-hidden="true"
+      className="absolute inset-0 h-full w-full object-cover opacity-60"
+      fetchpriority="high"
+    />
+    <div
+      aria-hidden="true"
+      className="absolute inset-0"
+      style={{
+        background:
+          "linear-gradient(to bottom, rgba(6,23,38,.55), rgba(6,23,38,.35) 40%, #061726 98%), linear-gradient(to right, rgba(6,23,38,.85), rgba(6,23,38,.2) 75%)",
+      }}
+    />
+
+    <div className="wrap relative grid min-h-[92svh] items-end gap-12 pb-16 pt-32 md:pb-24 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:pt-36">
+      <div>
+        <h1 className="max-w-[13ch] text-d-1 font-bold">{hero.title}</h1>
+        <p className="mt-6 max-w-[50ch] text-lg text-white/85 md:text-xl">{hero.body}</p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link to="/sponsor" className="btn-buoy">
+            Become a sponsor
+          </Link>
+          <Link to="/about-us" className="btn-ghost-light">
+            Meet the team
+          </Link>
+        </div>
+      </div>
+
+      <figure className="hidden sm:block">
+        <img
+          src={hero.image}
+          alt={hero.imageAlt}
+          className="aspect-[6/5] w-full max-w-[520px] rounded-[3px] object-cover shadow-2xl ring-1 ring-white/15 lg:ml-auto"
+        />
+        <figcaption className="mt-2 text-sm text-slate lg:text-right">
+          Our vehicle in the water at the Peter Street Basin
+        </figcaption>
+      </figure>
     </div>
-
-    {/* Semi-Transparent Overlay */}
-    <div className="absolute inset-0 w-full h-full bg-black opacity-30 z-1"></div>
-
-    {/* Content */}
-    <div className="relative z-10 text-center px-4">
-      <h1 className="text-5xl font-bold tracking-tight text-shadow-lg text-white">
-        University of Toronto Underwater Exploration
-      </h1>
-      <p className="mt-4 text-xl text-shadow-sm text-slate-400">
-        Innovation Below The Surface 🔬🐳
-      </p>
-      <p className="mt-1 text-lg text-shadow-sm text-slate-400">
-        Student-led, research-focused, and dedicated to hands-on engineering and
-        design.
-      </p>
-    </div>
-
-    <div className="absolute bottom-0 w-full h-80 z-10 bg-gradient-to-t from-gray-900"></div>
   </section>
 );
 

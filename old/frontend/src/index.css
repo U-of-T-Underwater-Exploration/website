@@ -1,0 +1,34 @@
+/* Tailwind CSS directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Universal scrollbar styles */
+::-webkit-scrollbar {
+  width: 12px !important; /* Slightly bigger scrollbar width */
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #424242; /* Hides the track */
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #686868;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7b7b7b;
+}
+
+/* Handle on hover */
+
+@keyframes animloader {
+  0% {
+    height: 48px;
+  }
+  100% {
+    height: 4px;
+  }
+}
