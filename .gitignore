@@ -1,0 +1,14 @@
+# secrets
+backend/.env
+.env
+old/backend/app/secrets_.py
+
+# python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# node
+node_modules/
+frontend/build/

@@ -1,21 +1,30 @@
-# NOTION
+"""Secrets are read from environment variables, never stored in the code.
 
-# api keys
-API_KEY = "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"
-# databases
-LINKEDIN_POST_DATABASE_ID = "4e0ae5cb3f784245a57efa32d824bfc4"
-LINKEDIN_COMPANY_DATABASE_ID = "17dfc82de2558054bd67ca87b05022c5"
-SPONSORS_DATABASE_ID = "184fc82de255804ca1c3efe7b83557b9"
-OUR_TEAM_DATABASE_ID = "1a0fc82de25580ecae92cbfd46fe09a2"
-EXECUTIVES_DATABASE_ID = "1a3fc82de25580c28197e389d1e69ebe"
+Locally: put them in backend/.env (see .env.example). On a host such as Render,
+add each one as an environment variable in the service's settings.
+"""
+import os
 
-# LINKEDIN
+from dotenv import load_dotenv
 
-LINKEDIN_EMAIL = "tylerlammey1@gmail.com"
-LINKEDIN_PASSWORD = "random_pass_123"
-LINKEDIN_COMPANY_NAME = 'utux'
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
-# GMAIL
 
-GMAIL_EMAIL = "contact@utux.ca"
-GMAIL_APP_PASSWORD = "miqx fnlw lzen txrz"
+def _get(name):
+    value = os.environ.get(name)
+    if not value:
+        raise RuntimeError(f"Missing environment variable {name}. See backend/.env.example.")
+    return value
+
+
+API_KEY = _get("API_KEY")
+LINKEDIN_POST_DATABASE_ID = _get("LINKEDIN_POST_DATABASE_ID")
+LINKEDIN_COMPANY_DATABASE_ID = _get("LINKEDIN_COMPANY_DATABASE_ID")
+SPONSORS_DATABASE_ID = _get("SPONSORS_DATABASE_ID")
+OUR_TEAM_DATABASE_ID = _get("OUR_TEAM_DATABASE_ID")
+EXECUTIVES_DATABASE_ID = _get("EXECUTIVES_DATABASE_ID")
+LINKEDIN_EMAIL = _get("LINKEDIN_EMAIL")
+LINKEDIN_PASSWORD = _get("LINKEDIN_PASSWORD")
+LINKEDIN_COMPANY_NAME = _get("LINKEDIN_COMPANY_NAME")
+GMAIL_EMAIL = _get("GMAIL_EMAIL")
+GMAIL_APP_PASSWORD = _get("GMAIL_APP_PASSWORD")
