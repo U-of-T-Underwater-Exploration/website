@@ -1,50 +1,54 @@
-from fastapi import APIRouter, HTTPException
-from app.models import Email
-from app.secrets_ import GMAIL_EMAIL, GMAIL_APP_PASSWORD
+import html
 import smtplib
-from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from email.utils import formataddr
+
+from fastapi import APIRouter, HTTPException
+
+from app.models import Email
+from app.secrets_ import CONTACT_EMAIL, GMAIL_APP_PASSWORD, GMAIL_EMAIL
 
 router = APIRouter()
 
+
 @router.post("/send-email")
 async def send_email(request: Email):
-    # sends email to self containing info in the request
+    """Forward a contact-form message to the team inbox (CONTACT_EMAIL).
+
+    The visitor's address goes in Reply-To, so replying from the inbox reaches them.
+    The visitor is not CC'd, so the form can't be used to email arbitrary addresses.
+    """
+    sender = request.email.strip()
+    if "@" not in sender or len(sender) > 254 or any(c in sender for c in "\r\n,;"):
+        raise HTTPException(status_code=422, detail="Enter a valid email address.")
+
+    subject = " ".join(request.subject.split())[:150] or "(no subject)"
+    body = html.escape(request.body[:10000]).replace("\n", "<br>")
+
+    message = MIMEMultipart()
+    message["From"] = formataddr(("UTUX website", GMAIL_EMAIL))
+    message["To"] = CONTACT_EMAIL
+    message["Reply-To"] = sender
+    message["Subject"] = f"utux.ca: {subject}"
+    message.attach(MIMEText(f"""
+    <html><body>
+      <p><strong>From:</strong> {html.escape(sender)}</p>
+      <p><strong>Subject:</strong> {html.escape(subject)}</p>
+      <hr>
+      <p>{body}</p>
+      <hr>
+      <p style="color:#666">Sent from the contact form on utux.ca. Reply to this email to answer the sender.</p>
+    </body></html>
+    """, "html"))
+
     try:
-        # Create the email
-        message = MIMEMultipart()
-        message["From"] = GMAIL_EMAIL
-        message["To"] = GMAIL_EMAIL  # Sender and receiver are the same
-        message["CC"] = request.email  # Add CC to the sender's email
-        message["Subject"] = f"utux.ca -- {request.subject}"
-        
-        # Email body with HTML formatting
-        formatted_body = request.body.replace('\n', '<br>')
-        email_body = f"""
-        <html>
-            <body>
-                <p><strong>Sender Email:</strong></p>
-                <p>{request.email}</p>
-                <br><br>
-                <p><strong>Message:</strong></p>
-                <p>{formatted_body}</p>
-            </body>
-        </html>
-        """
-
-        message.attach(MIMEText(email_body, "html"))
-        
-        # Send the email using Gmail's SMTP server
-        with smtplib.SMTP("smtp.gmail.com", 587) as server:
-            server.starttls()  # Secure the connection
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as server:
+            server.starttls()
             server.login(GMAIL_EMAIL, GMAIL_APP_PASSWORD)
-            
-            # Send the email to both GMAIL_EMAIL and request.email (including CC recipients)
-            server.sendmail(GMAIL_EMAIL, [GMAIL_EMAIL, request.email], message.as_string())
-
-        # Return a success message
-        return {"message": "Email sent successfully"}
-    
+            server.sendmail(GMAIL_EMAIL, [CONTACT_EMAIL], message.as_string())
     except Exception as e:
-        # Handle errors and return an appropriate response
-        raise HTTPException(status_code=500, detail=f"Failed to send email: {str(e)}")
+        print("send_email failed:", repr(e))
+        raise HTTPException(status_code=502, detail="The message could not be sent.")
+
+    return {"message": "Email sent successfully"}

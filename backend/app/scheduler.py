@@ -2,11 +2,20 @@ from apscheduler.schedulers.background import BackgroundScheduler
 import time
 from app.notion_db.linkedin import linkedInPostDatabase
 from linkedin_api import Linkedin
-from app.secrets_ import LINKEDIN_EMAIL, LINKEDIN_PASSWORD, LINKEDIN_COMPANY_NAME
+from app.secrets_ import LINKEDIN_EMAIL, LINKEDIN_PASSWORD, LINKEDIN_COMPANY_NAME, ENABLE_LINKEDIN_SYNC
 from app.models import LinkedInPost
 
 
-linkedin = Linkedin(LINKEDIN_EMAIL, LINKEDIN_PASSWORD)
+_linkedin = None
+
+
+def get_linkedin():
+    """Log in to LinkedIn on first use. LinkedIn often challenges logins from cloud
+    servers; when that happens the sync is skipped and the rest of the API keeps working."""
+    global _linkedin
+    if _linkedin is None:
+        _linkedin = Linkedin(LINKEDIN_EMAIL, LINKEDIN_PASSWORD)
+    return _linkedin
 
 # Define the function to execute periodically - Updates notion db with most recent linkedin posts
 def my_task():
@@ -14,7 +23,7 @@ def my_task():
     prev_posts = linkedInPostDatabase.list_posts()
 
     # Retrieve posts and reposts in order of most recent
-    linkedin_posts = linkedin.get_company_updates(LINKEDIN_COMPANY_NAME)
+    linkedin_posts = get_linkedin().get_company_updates(LINKEDIN_COMPANY_NAME)
     new_posts = []
     for post in linkedin_posts:
         new_posts.append(LinkedInPost(
@@ -35,9 +44,17 @@ def my_task():
         if post not in prev_posts:
             linkedInPostDatabase.create_post(post)
 
+def safe_task():
+    try:
+        my_task()
+    except Exception as e:
+        print("LinkedIn sync failed:", repr(e))
+
+
 # Initialize and configure the scheduler
 def start_scheduler():
     scheduler = BackgroundScheduler()
-    scheduler.add_job(my_task, 'interval', hours=1)  # Schedule the task every hour
+    if ENABLE_LINKEDIN_SYNC and LINKEDIN_EMAIL and LINKEDIN_PASSWORD:
+        scheduler.add_job(safe_task, 'interval', hours=1)  # Schedule the task every hour
     scheduler.start()
     return scheduler

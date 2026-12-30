@@ -89,7 +89,7 @@ const Contact = () => {
             <div aria-live="polite">
               {status === "sent" && (
                 <p className="rounded-[3px] border border-buoy/50 bg-buoy/10 px-4 py-3">
-                  Message sent. We've copied you on the email so you have a record.
+                  Message sent. We'll reply to the email address you gave.
                 </p>
               )}
               {status === "error" && (
