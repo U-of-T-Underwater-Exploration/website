@@ -6,9 +6,6 @@ import { fallbackSponsors, universityPartner } from "../content";
 
 // Each resource is { status: "idle" | "loading" | "ready" | "error", data }
 const initial = {
-  company: { status: "idle", data: null },
-  linkedInPosts: { status: "idle", data: [] },
-  teamMembers: { status: "idle", data: [] },
   sponsors: { status: "idle", data: [] },
   instagram: { status: "idle", data: [] },
 };
@@ -36,25 +33,9 @@ const GeneralState = (props) => {
     }
   };
 
-  const fetchCompany = () =>
-    load("company", () => getJson(config.API_URL + "/linkedin/linkedin_company"));
-
-  const fetchLinkedInPosts = () =>
-    load("linkedInPosts", () => getJson(config.API_URL + "/linkedin/linkedin_posts"));
-
-  const fetchTeamMembers = () =>
-    load("teamMembers", () => getJson(config.API_URL + "/our_team"));
-
+  // Sponsors are edited in content.js (no backend needed)
   const fetchSponsors = () =>
-    load("sponsors", async () => {
-      let list;
-      try {
-        list = await getJson(config.API_URL + "/sponsors");
-      } catch {
-        list = fallbackSponsors;
-      }
-      return [...list.filter((s) => s.rank !== "Partner"), universityPartner];
-    });
+    load("sponsors", async () => [...fallbackSponsors, universityPartner]);
 
   const fetchInstagram = () =>
     load("instagram", async () => {
@@ -76,9 +57,6 @@ const GeneralState = (props) => {
     <GeneralContext.Provider
       value={{
         ...state,
-        fetchCompany,
-        fetchLinkedInPosts,
-        fetchTeamMembers,
         fetchSponsors,
         fetchInstagram,
       }}

@@ -13,17 +13,32 @@ const Contact = () => {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [error, setError] = useState("");
 
+  const mailtoHref = `mailto:${config.EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus("sending");
     setError("");
+    if (!config.WEB3FORMS_ACCESS_KEY) {
+      // No form service set up yet: hand off to the visitor's email app instead
+      window.location.href = mailtoHref;
+      return;
+    }
+    setStatus("sending");
     try {
-      const res = await fetch(config.API_URL + "/email/send-email", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, subject, body: message }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: config.WEB3FORMS_ACCESS_KEY,
+          from_name: "UTUX website",
+          subject: `utux.ca: ${subject}`,
+          email,
+          replyto: email,
+          message,
+        }),
       });
-      if (!res.ok) throw new Error();
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error();
       setStatus("sent");
       setEmail("");
       setSubject("");

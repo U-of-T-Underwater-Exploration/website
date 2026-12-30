@@ -197,7 +197,7 @@ export const descent = {
   ],
 };
 
-// Used when the sponsors API is unavailable. Add `website` to make a logo a link.
+// The sponsors shown on the site. Add `website` to make a logo a link; rank Gold/Silver/Bronze groups them.
 // A sponsor with no logo_url is shown as its name.
 export const fallbackSponsors = [
   { name: "TotalETO", rank: "Sponsor", logo_url: totaleto, website: "" },

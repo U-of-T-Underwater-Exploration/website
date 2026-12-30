@@ -1,6 +1,8 @@
 const config = {
-  // Backend (FastAPI). Use "http://localhost:8000" when running the backend locally.
-  API_URL: "https://utux.ca",
+  // Contact form delivery (no backend or passwords needed).
+  // Get a free access key at web3forms.com: enter contact@utux.ca and the key is emailed there.
+  // Messages sent from the form then arrive at that inbox. The key is safe to keep in the code.
+  WEB3FORMS_ACCESS_KEY: "",
 
   // Instagram feed (@utuxuoft).
   // Instagram's API needs a Meta developer app, so the simplest route is Behold (behold.so):

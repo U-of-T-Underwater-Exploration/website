@@ -54,61 +54,16 @@ const InstagramGrid = () => {
   );
 };
 
-const LinkedInList = () => {
-  const { linkedInPosts, company, fetchLinkedInPosts, fetchCompany } = useContext(GeneralContext);
-  useEffect(() => {
-    fetchCompany();
-    fetchLinkedInPosts();
-    // eslint-disable-next-line
-  }, []);
-
-  const posts = linkedInPosts.data.slice(0, 3);
-  const companyName = company.data?.name;
-
-  if (linkedInPosts.status === "error" || (linkedInPosts.status === "ready" && !posts.length)) {
-    return (
-      <div className="border-t border-white/15 pt-5">
-        <p className="text-white/80">
-          Project updates, sponsor shout-outs and team news are posted on our LinkedIn page.
-        </p>
-        <a href={config.LINKEDIN_URL} {...ext} className="btn-ghost-light mt-5">
-          <FaLinkedin aria-hidden="true" /> Follow UTUX on LinkedIn
-        </a>
-      </div>
-    );
-  }
-
-  if (!posts.length) {
-    return (
-      <ul aria-busy="true" className="space-y-6">
-        {[0, 1, 2].map((i) => (
-          <li key={i} className="space-y-2 border-t border-white/15 pt-5">
-            <div className="h-3 w-1/3 animate-pulse rounded bg-white/10" />
-            <div className="h-3 w-full animate-pulse rounded bg-white/10" />
-            <div className="h-3 w-4/5 animate-pulse rounded bg-white/10" />
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
-  return (
-    <ul>
-      {posts.map((post) => (
-        <li key={post.permalink} className="border-t border-white/15 py-5">
-          <p className="text-sm text-slate">
-            {post.post_date}
-            {companyName && post.name !== companyName && <> · Reposted from {post.name}</>}
-          </p>
-          <p className="mt-2 line-clamp-4 text-[15px] text-white/85">{post.content}</p>
-          <a href={post.permalink} {...ext} className="link-under mt-3 inline-block text-sm text-buoy">
-            Read on LinkedIn
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-};
+const LinkedInList = () => (
+  <div className="border-t border-white/15 pt-5">
+    <p className="text-white/80">
+      Project updates, sponsor shout-outs and team news are posted on our LinkedIn page.
+    </p>
+    <a href={config.LINKEDIN_URL} {...ext} className="btn-ghost-light mt-5">
+      <FaLinkedin aria-hidden="true" /> Follow UTUX on LinkedIn
+    </a>
+  </div>
+);
 
 const SocialFeed = () => (
   <section className="bg-abyss py-20 text-white md:py-28">
